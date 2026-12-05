@@ -1,0 +1,13240 @@
+{
+ "note": "Made by scripts/make_fixtures.mjs from the <read-along> component's tokenize() and splitSentences(). Offsets are JavaScript (UTF-16) string indexes. Do not edit by hand.",
+ "cases": [
+  {
+   "text": "",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "   ",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "Hello world.",
+   "words": [
+    {
+     "text": "Hello",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "world.",
+     "start": 6,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Hello, world! How are you today?",
+   "words": [
+    {
+     "text": "Hello,",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "world!",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "text": "How",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "are",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "text": "you",
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "today?",
+     "start": 26,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "One.Two three",
+   "words": [
+    {
+     "text": "One.Two",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "three",
+     "start": 8,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "It cost $5.50 on Jan. 3rd, 2024 — don't you think?",
+   "words": [
+    {
+     "text": "It",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "cost",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "text": "$5.50",
+     "start": 8,
+     "end": 13
+    },
+    {
+     "text": "on",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "text": "Jan.",
+     "start": 17,
+     "end": 21
+    },
+    {
+     "text": "3rd,",
+     "start": 22,
+     "end": 26
+    },
+    {
+     "text": "2024",
+     "start": 27,
+     "end": 31
+    },
+    {
+     "text": "don't",
+     "start": 34,
+     "end": 39
+    },
+    {
+     "text": "you",
+     "start": 40,
+     "end": 43
+    },
+    {
+     "text": "think?",
+     "start": 44,
+     "end": 50
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     10
+    ]
+   ]
+  },
+  {
+   "text": "“Well,” said Dr. Smith, ‘that's 50% off…’ (a state-of-the-art deal) at 3:30 p.m. & more!",
+   "words": [
+    {
+     "text": "“Well,”",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "said",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "text": "Dr.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "text": "Smith,",
+     "start": 17,
+     "end": 23
+    },
+    {
+     "text": "‘that's",
+     "start": 24,
+     "end": 31
+    },
+    {
+     "text": "50%",
+     "start": 32,
+     "end": 35
+    },
+    {
+     "text": "off…’",
+     "start": 36,
+     "end": 41
+    },
+    {
+     "text": "(a",
+     "start": 42,
+     "end": 44
+    },
+    {
+     "text": "state-of-the-art",
+     "start": 45,
+     "end": 61
+    },
+    {
+     "text": "deal)",
+     "start": 62,
+     "end": 67
+    },
+    {
+     "text": "at",
+     "start": 68,
+     "end": 70
+    },
+    {
+     "text": "3:30",
+     "start": 71,
+     "end": 75
+    },
+    {
+     "text": "p.m.",
+     "start": 76,
+     "end": 80
+    },
+    {
+     "text": "more!",
+     "start": 83,
+     "end": 88
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     14
+    ]
+   ]
+  },
+  {
+   "text": "word—another and word — another and word–another and word -- another",
+   "words": [
+    {
+     "text": "word—",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "another",
+     "start": 5,
+     "end": 12
+    },
+    {
+     "text": "and",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "text": "word",
+     "start": 17,
+     "end": 21
+    },
+    {
+     "text": "another",
+     "start": 24,
+     "end": 31
+    },
+    {
+     "text": "and",
+     "start": 32,
+     "end": 35
+    },
+    {
+     "text": "word–another",
+     "start": 36,
+     "end": 48
+    },
+    {
+     "text": "and",
+     "start": 49,
+     "end": 52
+    },
+    {
+     "text": "word",
+     "start": 53,
+     "end": 57
+    },
+    {
+     "text": "another",
+     "start": 61,
+     "end": 68
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     10
+    ]
+   ]
+  },
+  {
+   "text": "She paused——then spoke. —Yes. No—",
+   "words": [
+    {
+     "text": "She",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "paused——",
+     "start": 4,
+     "end": 12
+    },
+    {
+     "text": "then",
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": "spoke.",
+     "start": 17,
+     "end": 23
+    },
+    {
+     "text": "Yes.",
+     "start": 25,
+     "end": 29
+    },
+    {
+     "text": "No—",
+     "start": 30,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "The U.S. is big. The U.S.A. is the same place. J. R. R. Tolkien wrote it. I. Am. Here.",
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "U.S.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "text": "is",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "big.",
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": "The",
+     "start": 17,
+     "end": 20
+    },
+    {
+     "text": "U.S.A.",
+     "start": 21,
+     "end": 27
+    },
+    {
+     "text": "is",
+     "start": 28,
+     "end": 30
+    },
+    {
+     "text": "the",
+     "start": 31,
+     "end": 34
+    },
+    {
+     "text": "same",
+     "start": 35,
+     "end": 39
+    },
+    {
+     "text": "place.",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "J.",
+     "start": 47,
+     "end": 49
+    },
+    {
+     "text": "R.",
+     "start": 50,
+     "end": 52
+    },
+    {
+     "text": "R.",
+     "start": 53,
+     "end": 55
+    },
+    {
+     "text": "Tolkien",
+     "start": 56,
+     "end": 63
+    },
+    {
+     "text": "wrote",
+     "start": 64,
+     "end": 69
+    },
+    {
+     "text": "it.",
+     "start": 70,
+     "end": 73
+    },
+    {
+     "text": "I.",
+     "start": 74,
+     "end": 76
+    },
+    {
+     "text": "Am.",
+     "start": 77,
+     "end": 80
+    },
+    {
+     "text": "Here.",
+     "start": 81,
+     "end": 86
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     19
+    ]
+   ]
+  },
+  {
+   "text": "See No. 5 and no. it is not. e.g. this, i.e. that, vs. the other. Mr. and Mrs. Jones met Prof. Xu on St. James St. at 5 p.m. Then they left.",
+   "words": [
+    {
+     "text": "See",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "No.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "text": "5",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "text": "and",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "text": "no.",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "it",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "text": "is",
+     "start": 21,
+     "end": 23
+    },
+    {
+     "text": "not.",
+     "start": 24,
+     "end": 28
+    },
+    {
+     "text": "e.g.",
+     "start": 29,
+     "end": 33
+    },
+    {
+     "text": "this,",
+     "start": 34,
+     "end": 39
+    },
+    {
+     "text": "i.e.",
+     "start": 40,
+     "end": 44
+    },
+    {
+     "text": "that,",
+     "start": 45,
+     "end": 50
+    },
+    {
+     "text": "vs.",
+     "start": 51,
+     "end": 54
+    },
+    {
+     "text": "the",
+     "start": 55,
+     "end": 58
+    },
+    {
+     "text": "other.",
+     "start": 59,
+     "end": 65
+    },
+    {
+     "text": "Mr.",
+     "start": 66,
+     "end": 69
+    },
+    {
+     "text": "and",
+     "start": 70,
+     "end": 73
+    },
+    {
+     "text": "Mrs.",
+     "start": 74,
+     "end": 78
+    },
+    {
+     "text": "Jones",
+     "start": 79,
+     "end": 84
+    },
+    {
+     "text": "met",
+     "start": 85,
+     "end": 88
+    },
+    {
+     "text": "Prof.",
+     "start": 89,
+     "end": 94
+    },
+    {
+     "text": "Xu",
+     "start": 95,
+     "end": 97
+    },
+    {
+     "text": "on",
+     "start": 98,
+     "end": 100
+    },
+    {
+     "text": "St.",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "text": "James",
+     "start": 105,
+     "end": 110
+    },
+    {
+     "text": "St.",
+     "start": 111,
+     "end": 114
+    },
+    {
+     "text": "at",
+     "start": 115,
+     "end": 117
+    },
+    {
+     "text": "5",
+     "start": 118,
+     "end": 119
+    },
+    {
+     "text": "p.m.",
+     "start": 120,
+     "end": 124
+    },
+    {
+     "text": "Then",
+     "start": 125,
+     "end": 129
+    },
+    {
+     "text": "they",
+     "start": 130,
+     "end": 134
+    },
+    {
+     "text": "left.",
+     "start": 135,
+     "end": 140
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     15
+    ],
+    [
+     15,
+     32
+    ]
+   ]
+  },
+  {
+   "text": "Numbers: 1,000,000 and 3.14159 and 1/2 and 50% and #1 and 2nd and 1990s and 10:45 and -7 and +44 20 7946 0958.",
+   "words": [
+    {
+     "text": "Numbers:",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "1,000,000",
+     "start": 9,
+     "end": 18
+    },
+    {
+     "text": "and",
+     "start": 19,
+     "end": 22
+    },
+    {
+     "text": "3.14159",
+     "start": 23,
+     "end": 30
+    },
+    {
+     "text": "and",
+     "start": 31,
+     "end": 34
+    },
+    {
+     "text": "1/2",
+     "start": 35,
+     "end": 38
+    },
+    {
+     "text": "and",
+     "start": 39,
+     "end": 42
+    },
+    {
+     "text": "50%",
+     "start": 43,
+     "end": 46
+    },
+    {
+     "text": "and",
+     "start": 47,
+     "end": 50
+    },
+    {
+     "text": "#1",
+     "start": 51,
+     "end": 53
+    },
+    {
+     "text": "and",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "text": "2nd",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "text": "and",
+     "start": 62,
+     "end": 65
+    },
+    {
+     "text": "1990s",
+     "start": 66,
+     "end": 71
+    },
+    {
+     "text": "and",
+     "start": 72,
+     "end": 75
+    },
+    {
+     "text": "10:45",
+     "start": 76,
+     "end": 81
+    },
+    {
+     "text": "and",
+     "start": 82,
+     "end": 85
+    },
+    {
+     "text": "-7",
+     "start": 86,
+     "end": 88
+    },
+    {
+     "text": "and",
+     "start": 89,
+     "end": 92
+    },
+    {
+     "text": "+44",
+     "start": 93,
+     "end": 96
+    },
+    {
+     "text": "20",
+     "start": 97,
+     "end": 99
+    },
+    {
+     "text": "7946",
+     "start": 100,
+     "end": 104
+    },
+    {
+     "text": "0958.",
+     "start": 105,
+     "end": 110
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     23
+    ]
+   ]
+  },
+  {
+   "text": "Money: $5, £10.50, €1,200, ¥500, 5¢ and $ 5 and USD 20.",
+   "words": [
+    {
+     "text": "Money:",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "$5,",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": "£10.50,",
+     "start": 11,
+     "end": 18
+    },
+    {
+     "text": "€1,200,",
+     "start": 19,
+     "end": 26
+    },
+    {
+     "text": "¥500,",
+     "start": 27,
+     "end": 32
+    },
+    {
+     "text": "5¢",
+     "start": 33,
+     "end": 35
+    },
+    {
+     "text": "and",
+     "start": 36,
+     "end": 39
+    },
+    {
+     "text": "5",
+     "start": 42,
+     "end": 43
+    },
+    {
+     "text": "and",
+     "start": 44,
+     "end": 47
+    },
+    {
+     "text": "USD",
+     "start": 48,
+     "end": 51
+    },
+    {
+     "text": "20.",
+     "start": 52,
+     "end": 55
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Quotes: \"double\" 'single' “curly” ‘curly’ «guillemets» „low” and \"nested 'inner' quotes\".",
+   "words": [
+    {
+     "text": "Quotes:",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "\"double\"",
+     "start": 8,
+     "end": 16
+    },
+    {
+     "text": "'single'",
+     "start": 17,
+     "end": 25
+    },
+    {
+     "text": "“curly”",
+     "start": 26,
+     "end": 33
+    },
+    {
+     "text": "‘curly’",
+     "start": 34,
+     "end": 41
+    },
+    {
+     "text": "«guillemets»",
+     "start": 42,
+     "end": 54
+    },
+    {
+     "text": "„low”",
+     "start": 55,
+     "end": 60
+    },
+    {
+     "text": "and",
+     "start": 61,
+     "end": 64
+    },
+    {
+     "text": "\"nested",
+     "start": 65,
+     "end": 72
+    },
+    {
+     "text": "'inner'",
+     "start": 73,
+     "end": 80
+    },
+    {
+     "text": "quotes\".",
+     "start": 81,
+     "end": 89
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Is it? Yes! No... Maybe…. Really?! \"Stop!\" he said. (Why?) [Because.] Then she left.",
+   "words": [
+    {
+     "text": "Is",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "it?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "text": "Yes!",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "No...",
+     "start": 12,
+     "end": 17
+    },
+    {
+     "text": "Maybe….",
+     "start": 18,
+     "end": 25
+    },
+    {
+     "text": "Really?!",
+     "start": 26,
+     "end": 34
+    },
+    {
+     "text": "\"Stop!\"",
+     "start": 35,
+     "end": 42
+    },
+    {
+     "text": "he",
+     "start": 43,
+     "end": 45
+    },
+    {
+     "text": "said.",
+     "start": 46,
+     "end": 51
+    },
+    {
+     "text": "(Why?)",
+     "start": 52,
+     "end": 58
+    },
+    {
+     "text": "[Because.]",
+     "start": 59,
+     "end": 69
+    },
+    {
+     "text": "Then",
+     "start": 70,
+     "end": 74
+    },
+    {
+     "text": "she",
+     "start": 75,
+     "end": 78
+    },
+    {
+     "text": "left.",
+     "start": 79,
+     "end": 84
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  {
+   "text": "Hyphens: well-known, mother-in-law, re-enter, co-op's, twenty-one, - alone, -- two, --- three, non- sense.",
+   "words": [
+    {
+     "text": "Hyphens:",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "well-known,",
+     "start": 9,
+     "end": 20
+    },
+    {
+     "text": "mother-in-law,",
+     "start": 21,
+     "end": 35
+    },
+    {
+     "text": "re-enter,",
+     "start": 36,
+     "end": 45
+    },
+    {
+     "text": "co-op's,",
+     "start": 46,
+     "end": 54
+    },
+    {
+     "text": "twenty-one,",
+     "start": 55,
+     "end": 66
+    },
+    {
+     "text": "alone,",
+     "start": 69,
+     "end": 75
+    },
+    {
+     "text": "two,",
+     "start": 79,
+     "end": 83
+    },
+    {
+     "text": "three,",
+     "start": 88,
+     "end": 94
+    },
+    {
+     "text": "non-",
+     "start": 95,
+     "end": 99
+    },
+    {
+     "text": "sense.",
+     "start": 100,
+     "end": 106
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Apostrophes: don't, can’t, I'll, she’d, rock 'n' roll, 'tis, the dogs' bowls, O'Brien, ’90s.",
+   "words": [
+    {
+     "text": "Apostrophes:",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "don't,",
+     "start": 13,
+     "end": 19
+    },
+    {
+     "text": "can’t,",
+     "start": 20,
+     "end": 26
+    },
+    {
+     "text": "I'll,",
+     "start": 27,
+     "end": 32
+    },
+    {
+     "text": "she’d,",
+     "start": 33,
+     "end": 39
+    },
+    {
+     "text": "rock",
+     "start": 40,
+     "end": 44
+    },
+    {
+     "text": "'n'",
+     "start": 45,
+     "end": 48
+    },
+    {
+     "text": "roll,",
+     "start": 49,
+     "end": 54
+    },
+    {
+     "text": "'tis,",
+     "start": 55,
+     "end": 60
+    },
+    {
+     "text": "the",
+     "start": 61,
+     "end": 64
+    },
+    {
+     "text": "dogs'",
+     "start": 65,
+     "end": 70
+    },
+    {
+     "text": "bowls,",
+     "start": 71,
+     "end": 77
+    },
+    {
+     "text": "O'Brien,",
+     "start": 78,
+     "end": 86
+    },
+    {
+     "text": "’90s.",
+     "start": 87,
+     "end": 92
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     14
+    ]
+   ]
+  },
+  {
+   "text": "Symbols alone: & @ # % * + = / \\ | ~ ^ _ < > and ... and … and — and – and - and ' and \" end.",
+   "words": [
+    {
+     "text": "Symbols",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "alone:",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "and",
+     "start": 45,
+     "end": 48
+    },
+    {
+     "text": "and",
+     "start": 53,
+     "end": 56
+    },
+    {
+     "text": "and",
+     "start": 59,
+     "end": 62
+    },
+    {
+     "text": "and",
+     "start": 65,
+     "end": 68
+    },
+    {
+     "text": "and",
+     "start": 71,
+     "end": 74
+    },
+    {
+     "text": "and",
+     "start": 77,
+     "end": 80
+    },
+    {
+     "text": "and",
+     "start": 83,
+     "end": 86
+    },
+    {
+     "text": "end.",
+     "start": 89,
+     "end": 93
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     10
+    ]
+   ]
+  },
+  {
+   "text": "Email me at someone@example.com or visit https://example.com/a-b_c?d=1&e=2#top today.",
+   "words": [
+    {
+     "text": "Email",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "me",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "text": "at",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "someone@example.com",
+     "start": 12,
+     "end": 31
+    },
+    {
+     "text": "or",
+     "start": 32,
+     "end": 34
+    },
+    {
+     "text": "visit",
+     "start": 35,
+     "end": 40
+    },
+    {
+     "text": "https://example.com/a-b_c?d=1&e=2#top",
+     "start": 41,
+     "end": 78
+    },
+    {
+     "text": "today.",
+     "start": 79,
+     "end": 85
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     8
+    ]
+   ]
+  },
+  {
+   "text": "Tabs\tand\nnewlines\r\nand non-breaking em spaces​zero-width﻿bom.",
+   "words": [
+    {
+     "text": "Tabs",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "and",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "text": "newlines",
+     "start": 9,
+     "end": 17
+    },
+    {
+     "text": "and",
+     "start": 19,
+     "end": 22
+    },
+    {
+     "text": "non-breaking",
+     "start": 23,
+     "end": 35
+    },
+    {
+     "text": "em",
+     "start": 36,
+     "end": 38
+    },
+    {
+     "text": "spaces​zero-width",
+     "start": 39,
+     "end": 56
+    },
+    {
+     "text": "bom.",
+     "start": 57,
+     "end": 61
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     8
+    ]
+   ]
+  },
+  {
+   "text": "First paragraph ends here.\n\nSecond paragraph starts here.\n\n\nThird, after three newlines.",
+   "words": [
+    {
+     "text": "First",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "paragraph",
+     "start": 6,
+     "end": 15
+    },
+    {
+     "text": "ends",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "text": "here.",
+     "start": 21,
+     "end": 26
+    },
+    {
+     "text": "Second",
+     "start": 28,
+     "end": 34
+    },
+    {
+     "text": "paragraph",
+     "start": 35,
+     "end": 44
+    },
+    {
+     "text": "starts",
+     "start": 45,
+     "end": 51
+    },
+    {
+     "text": "here.",
+     "start": 52,
+     "end": 57
+    },
+    {
+     "text": "Third,",
+     "start": 60,
+     "end": 66
+    },
+    {
+     "text": "after",
+     "start": 67,
+     "end": 72
+    },
+    {
+     "text": "three",
+     "start": 73,
+     "end": 78
+    },
+    {
+     "text": "newlines.",
+     "start": 79,
+     "end": 88
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     12
+    ]
+   ]
+  },
+  {
+   "text": "ALL CAPS SENTENCE. another without capital. And One With Capitals.",
+   "words": [
+    {
+     "text": "ALL",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "CAPS",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "text": "SENTENCE.",
+     "start": 9,
+     "end": 18
+    },
+    {
+     "text": "another",
+     "start": 19,
+     "end": 26
+    },
+    {
+     "text": "without",
+     "start": 27,
+     "end": 34
+    },
+    {
+     "text": "capital.",
+     "start": 35,
+     "end": 43
+    },
+    {
+     "text": "And",
+     "start": 44,
+     "end": 47
+    },
+    {
+     "text": "One",
+     "start": 48,
+     "end": 51
+    },
+    {
+     "text": "With",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "text": "Capitals.",
+     "start": 57,
+     "end": 66
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     10
+    ]
+   ]
+  },
+  {
+   "text": "café naïve résumé Ångström façade São Paulo Zürich Łódź straße Ελληνικά Привет мир.",
+   "words": [
+    {
+     "text": "café",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "naïve",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "text": "résumé",
+     "start": 11,
+     "end": 17
+    },
+    {
+     "text": "Ångström",
+     "start": 18,
+     "end": 26
+    },
+    {
+     "text": "façade",
+     "start": 27,
+     "end": 33
+    },
+    {
+     "text": "São",
+     "start": 34,
+     "end": 37
+    },
+    {
+     "text": "Paulo",
+     "start": 38,
+     "end": 43
+    },
+    {
+     "text": "Zürich",
+     "start": 44,
+     "end": 50
+    },
+    {
+     "text": "Łódź",
+     "start": 51,
+     "end": 55
+    },
+    {
+     "text": "straße",
+     "start": 56,
+     "end": 62
+    },
+    {
+     "text": "Ελληνικά",
+     "start": 63,
+     "end": 71
+    },
+    {
+     "text": "Привет",
+     "start": 72,
+     "end": 78
+    },
+    {
+     "text": "мир.",
+     "start": 79,
+     "end": 83
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     13
+    ]
+   ]
+  },
+  {
+   "text": "日本語のテキスト。 中文 文本，没有空格。 한국어 텍스트 입니다.",
+   "words": [
+    {
+     "text": "日本語のテキスト。",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "中文",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "text": "文本，没有空格。",
+     "start": 13,
+     "end": 21
+    },
+    {
+     "text": "한국어",
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "텍스트",
+     "start": 26,
+     "end": 29
+    },
+    {
+     "text": "입니다.",
+     "start": 30,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "Emoji 😀 are 👍🏽 not words, but a1😀 is, and 😀b is. 𝐀. 𝐁old math. ① ② ③ ½ ² x² H₂O",
+   "words": [
+    {
+     "text": "Emoji",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "are",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "not",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "text": "words,",
+     "start": 22,
+     "end": 28
+    },
+    {
+     "text": "but",
+     "start": 29,
+     "end": 32
+    },
+    {
+     "text": "a1😀",
+     "start": 33,
+     "end": 37
+    },
+    {
+     "text": "is,",
+     "start": 38,
+     "end": 41
+    },
+    {
+     "text": "and",
+     "start": 42,
+     "end": 45
+    },
+    {
+     "text": "😀b",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "text": "is.",
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": "𝐀.",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "text": "𝐁old",
+     "start": 58,
+     "end": 63
+    },
+    {
+     "text": "math.",
+     "start": 64,
+     "end": 69
+    },
+    {
+     "text": "①",
+     "start": 70,
+     "end": 71
+    },
+    {
+     "text": "②",
+     "start": 72,
+     "end": 73
+    },
+    {
+     "text": "③",
+     "start": 74,
+     "end": 75
+    },
+    {
+     "text": "½",
+     "start": 76,
+     "end": 77
+    },
+    {
+     "text": "²",
+     "start": 78,
+     "end": 79
+    },
+    {
+     "text": "x²",
+     "start": 80,
+     "end": 82
+    },
+    {
+     "text": "H₂O",
+     "start": 83,
+     "end": 86
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     13,
+     20
+    ]
+   ]
+  },
+  {
+   "text": "Ellipsis…and then. Wait...what? So . . . spaced. End",
+   "words": [
+    {
+     "text": "Ellipsis…and",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "then.",
+     "start": 13,
+     "end": 18
+    },
+    {
+     "text": "Wait...what?",
+     "start": 19,
+     "end": 31
+    },
+    {
+     "text": "So",
+     "start": 32,
+     "end": 34
+    },
+    {
+     "text": "spaced.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "text": "End",
+     "start": 49,
+     "end": 52
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "A list: 1. First 2. Second 3) Third (4) Fourth a. b. c.",
+   "words": [
+    {
+     "text": "A",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "list:",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "text": "1.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "text": "First",
+     "start": 11,
+     "end": 16
+    },
+    {
+     "text": "2.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "text": "Second",
+     "start": 20,
+     "end": 26
+    },
+    {
+     "text": "3)",
+     "start": 27,
+     "end": 29
+    },
+    {
+     "text": "Third",
+     "start": 30,
+     "end": 35
+    },
+    {
+     "text": "(4)",
+     "start": 36,
+     "end": 39
+    },
+    {
+     "text": "Fourth",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "a.",
+     "start": 47,
+     "end": 49
+    },
+    {
+     "text": "b.",
+     "start": 50,
+     "end": 52
+    },
+    {
+     "text": "c.",
+     "start": 53,
+     "end": 55
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     13
+    ]
+   ]
+  },
+  {
+   "text": "Time 5 a.m. to 6 P.M. on Fri. the 3rd. approx. 20 kg. cf. vol. 2, fig. 3.",
+   "words": [
+    {
+     "text": "Time",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "5",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "text": "a.m.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "to",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "text": "6",
+     "start": 15,
+     "end": 16
+    },
+    {
+     "text": "P.M.",
+     "start": 17,
+     "end": 21
+    },
+    {
+     "text": "on",
+     "start": 22,
+     "end": 24
+    },
+    {
+     "text": "Fri.",
+     "start": 25,
+     "end": 29
+    },
+    {
+     "text": "the",
+     "start": 30,
+     "end": 33
+    },
+    {
+     "text": "3rd.",
+     "start": 34,
+     "end": 38
+    },
+    {
+     "text": "approx.",
+     "start": 39,
+     "end": 46
+    },
+    {
+     "text": "20",
+     "start": 47,
+     "end": 49
+    },
+    {
+     "text": "kg.",
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": "cf.",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "text": "vol.",
+     "start": 58,
+     "end": 62
+    },
+    {
+     "text": "2,",
+     "start": 63,
+     "end": 65
+    },
+    {
+     "text": "fig.",
+     "start": 66,
+     "end": 70
+    },
+    {
+     "text": "3.",
+     "start": 71,
+     "end": 73
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     18
+    ]
+   ]
+  },
+  {
+   "text": "He said, \"I. am. serious.\" and left. \"Are you?\" she asked. 'Yes.' he said.",
+   "words": [
+    {
+     "text": "He",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "said,",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "text": "\"I.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "am.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "text": "serious.\"",
+     "start": 17,
+     "end": 26
+    },
+    {
+     "text": "and",
+     "start": 27,
+     "end": 30
+    },
+    {
+     "text": "left.",
+     "start": 31,
+     "end": 36
+    },
+    {
+     "text": "\"Are",
+     "start": 37,
+     "end": 41
+    },
+    {
+     "text": "you?\"",
+     "start": 42,
+     "end": 47
+    },
+    {
+     "text": "she",
+     "start": 48,
+     "end": 51
+    },
+    {
+     "text": "asked.",
+     "start": 52,
+     "end": 58
+    },
+    {
+     "text": "'Yes.'",
+     "start": 59,
+     "end": 65
+    },
+    {
+     "text": "he",
+     "start": 66,
+     "end": 68
+    },
+    {
+     "text": "said.",
+     "start": 69,
+     "end": 74
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  {
+   "text": "Dashes at ends— —start mid—dle end—. Em——double. ——lead.",
+   "words": [
+    {
+     "text": "Dashes",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "at",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "text": "ends—",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "text": "start",
+     "start": 17,
+     "end": 22
+    },
+    {
+     "text": "mid—",
+     "start": 23,
+     "end": 27
+    },
+    {
+     "text": "dle",
+     "start": 27,
+     "end": 30
+    },
+    {
+     "text": "end—",
+     "start": 31,
+     "end": 35
+    },
+    {
+     "text": "Em——",
+     "start": 37,
+     "end": 41
+    },
+    {
+     "text": "double.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "text": "lead.",
+     "start": 51,
+     "end": 56
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     10
+    ]
+   ]
+  },
+  {
+   "text": "Trailing punctuation only !!! ??? ... --- ——— “” '' () []",
+   "words": [
+    {
+     "text": "Trailing",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "punctuation",
+     "start": 9,
+     "end": 20
+    },
+    {
+     "text": "only",
+     "start": 21,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "x",
+   "words": [
+    {
+     "text": "x",
+     "start": 0,
+     "end": 1
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "5",
+   "words": [
+    {
+     "text": "5",
+     "start": 0,
+     "end": 1
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "a—",
+   "words": [
+    {
+     "text": "a—",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—a",
+   "words": [
+    {
+     "text": "a",
+     "start": 1,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "a—b",
+   "words": [
+    {
+     "text": "a—",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "b",
+     "start": 2,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "a——b—c—",
+   "words": [
+    {
+     "text": "a——",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "b—",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "text": "c—",
+     "start": 5,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "C++ and C# and .NET and node.js and v1.2.3-beta+build and 3D and R&D and AT&T and Q&A.",
+   "words": [
+    {
+     "text": "C++",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "and",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "text": "C#",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "text": "and",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "text": ".NET",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "text": "and",
+     "start": 20,
+     "end": 23
+    },
+    {
+     "text": "node.js",
+     "start": 24,
+     "end": 31
+    },
+    {
+     "text": "and",
+     "start": 32,
+     "end": 35
+    },
+    {
+     "text": "v1.2.3-beta+build",
+     "start": 36,
+     "end": 53
+    },
+    {
+     "text": "and",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "text": "3D",
+     "start": 58,
+     "end": 60
+    },
+    {
+     "text": "and",
+     "start": 61,
+     "end": 64
+    },
+    {
+     "text": "R&D",
+     "start": 65,
+     "end": 68
+    },
+    {
+     "text": "and",
+     "start": 69,
+     "end": 72
+    },
+    {
+     "text": "AT&T",
+     "start": 73,
+     "end": 77
+    },
+    {
+     "text": "and",
+     "start": 78,
+     "end": 81
+    },
+    {
+     "text": "Q&A.",
+     "start": 82,
+     "end": 86
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     17
+    ]
+   ]
+  },
+  {
+   "text": "Units: 5km 10°C 6'2\" 3×4 2+2=4 ~50 <10 >=20 100% 1e-9 0x1F.",
+   "words": [
+    {
+     "text": "Units:",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "5km",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": "10°C",
+     "start": 11,
+     "end": 15
+    },
+    {
+     "text": "6'2\"",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "text": "3×4",
+     "start": 21,
+     "end": 24
+    },
+    {
+     "text": "2+2=4",
+     "start": 25,
+     "end": 30
+    },
+    {
+     "text": "~50",
+     "start": 31,
+     "end": 34
+    },
+    {
+     "text": "<10",
+     "start": 35,
+     "end": 38
+    },
+    {
+     "text": ">=20",
+     "start": 39,
+     "end": 43
+    },
+    {
+     "text": "100%",
+     "start": 44,
+     "end": 48
+    },
+    {
+     "text": "1e-9",
+     "start": 49,
+     "end": 53
+    },
+    {
+     "text": "0x1F.",
+     "start": 54,
+     "end": 59
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  {
+   "text": "Mixed “quote—dash” and (paren—dash) and word,—dash and word.—Dash and word!—",
+   "words": [
+    {
+     "text": "Mixed",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "“quote—",
+     "start": 6,
+     "end": 13
+    },
+    {
+     "text": "dash”",
+     "start": 13,
+     "end": 18
+    },
+    {
+     "text": "and",
+     "start": 19,
+     "end": 22
+    },
+    {
+     "text": "(paren—",
+     "start": 23,
+     "end": 30
+    },
+    {
+     "text": "dash)",
+     "start": 30,
+     "end": 35
+    },
+    {
+     "text": "and",
+     "start": 36,
+     "end": 39
+    },
+    {
+     "text": "word,—",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "dash",
+     "start": 46,
+     "end": 50
+    },
+    {
+     "text": "and",
+     "start": 51,
+     "end": 54
+    },
+    {
+     "text": "word.—",
+     "start": 55,
+     "end": 61
+    },
+    {
+     "text": "Dash",
+     "start": 61,
+     "end": 65
+    },
+    {
+     "text": "and",
+     "start": 66,
+     "end": 69
+    },
+    {
+     "text": "word!—",
+     "start": 70,
+     "end": 76
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     11
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  {
+   "text": "A very long sentence without any terminal punctuation that just keeps going and going, with commas, semicolons; colons: and (parentheses) but never actually ends",
+   "words": [
+    {
+     "text": "A",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "very",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "text": "long",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "sentence",
+     "start": 12,
+     "end": 20
+    },
+    {
+     "text": "without",
+     "start": 21,
+     "end": 28
+    },
+    {
+     "text": "any",
+     "start": 29,
+     "end": 32
+    },
+    {
+     "text": "terminal",
+     "start": 33,
+     "end": 41
+    },
+    {
+     "text": "punctuation",
+     "start": 42,
+     "end": 53
+    },
+    {
+     "text": "that",
+     "start": 54,
+     "end": 58
+    },
+    {
+     "text": "just",
+     "start": 59,
+     "end": 63
+    },
+    {
+     "text": "keeps",
+     "start": 64,
+     "end": 69
+    },
+    {
+     "text": "going",
+     "start": 70,
+     "end": 75
+    },
+    {
+     "text": "and",
+     "start": 76,
+     "end": 79
+    },
+    {
+     "text": "going,",
+     "start": 80,
+     "end": 86
+    },
+    {
+     "text": "with",
+     "start": 87,
+     "end": 91
+    },
+    {
+     "text": "commas,",
+     "start": 92,
+     "end": 99
+    },
+    {
+     "text": "semicolons;",
+     "start": 100,
+     "end": 111
+    },
+    {
+     "text": "colons:",
+     "start": 112,
+     "end": 119
+    },
+    {
+     "text": "and",
+     "start": 120,
+     "end": 123
+    },
+    {
+     "text": "(parentheses)",
+     "start": 124,
+     "end": 137
+    },
+    {
+     "text": "but",
+     "start": 138,
+     "end": 141
+    },
+    {
+     "text": "never",
+     "start": 142,
+     "end": 147
+    },
+    {
+     "text": "actually",
+     "start": 148,
+     "end": 156
+    },
+    {
+     "text": "ends",
+     "start": 157,
+     "end": 161
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "text": "Line one\nLine two\nLine three.\nLine four",
+   "words": [
+    {
+     "text": "Line",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "one",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "text": "Line",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "text": "two",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "Line",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": "three.",
+     "start": 23,
+     "end": 29
+    },
+    {
+     "text": "Line",
+     "start": 30,
+     "end": 34
+    },
+    {
+     "text": "four",
+     "start": 35,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     8
+    ]
+   ]
+  },
+  {
+   "text": "Chapter 1\n\nDown the Rabbit-Hole\n\nAlice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”",
+   "words": [
+    {
+     "text": "Chapter",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "1",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "text": "Down",
+     "start": 11,
+     "end": 15
+    },
+    {
+     "text": "the",
+     "start": 16,
+     "end": 19
+    },
+    {
+     "text": "Rabbit-Hole",
+     "start": 20,
+     "end": 31
+    },
+    {
+     "text": "Alice",
+     "start": 33,
+     "end": 38
+    },
+    {
+     "text": "was",
+     "start": 39,
+     "end": 42
+    },
+    {
+     "text": "beginning",
+     "start": 43,
+     "end": 52
+    },
+    {
+     "text": "to",
+     "start": 53,
+     "end": 55
+    },
+    {
+     "text": "get",
+     "start": 56,
+     "end": 59
+    },
+    {
+     "text": "very",
+     "start": 60,
+     "end": 64
+    },
+    {
+     "text": "tired",
+     "start": 65,
+     "end": 70
+    },
+    {
+     "text": "of",
+     "start": 71,
+     "end": 73
+    },
+    {
+     "text": "sitting",
+     "start": 74,
+     "end": 81
+    },
+    {
+     "text": "by",
+     "start": 82,
+     "end": 84
+    },
+    {
+     "text": "her",
+     "start": 85,
+     "end": 88
+    },
+    {
+     "text": "sister",
+     "start": 89,
+     "end": 95
+    },
+    {
+     "text": "on",
+     "start": 96,
+     "end": 98
+    },
+    {
+     "text": "the",
+     "start": 99,
+     "end": 102
+    },
+    {
+     "text": "bank,",
+     "start": 103,
+     "end": 108
+    },
+    {
+     "text": "and",
+     "start": 109,
+     "end": 112
+    },
+    {
+     "text": "of",
+     "start": 113,
+     "end": 115
+    },
+    {
+     "text": "having",
+     "start": 116,
+     "end": 122
+    },
+    {
+     "text": "nothing",
+     "start": 123,
+     "end": 130
+    },
+    {
+     "text": "to",
+     "start": 131,
+     "end": 133
+    },
+    {
+     "text": "do:",
+     "start": 134,
+     "end": 137
+    },
+    {
+     "text": "once",
+     "start": 138,
+     "end": 142
+    },
+    {
+     "text": "or",
+     "start": 143,
+     "end": 145
+    },
+    {
+     "text": "twice",
+     "start": 146,
+     "end": 151
+    },
+    {
+     "text": "she",
+     "start": 152,
+     "end": 155
+    },
+    {
+     "text": "had",
+     "start": 156,
+     "end": 159
+    },
+    {
+     "text": "peeped",
+     "start": 160,
+     "end": 166
+    },
+    {
+     "text": "into",
+     "start": 167,
+     "end": 171
+    },
+    {
+     "text": "the",
+     "start": 172,
+     "end": 175
+    },
+    {
+     "text": "book",
+     "start": 176,
+     "end": 180
+    },
+    {
+     "text": "her",
+     "start": 181,
+     "end": 184
+    },
+    {
+     "text": "sister",
+     "start": 185,
+     "end": 191
+    },
+    {
+     "text": "was",
+     "start": 192,
+     "end": 195
+    },
+    {
+     "text": "reading,",
+     "start": 196,
+     "end": 204
+    },
+    {
+     "text": "but",
+     "start": 205,
+     "end": 208
+    },
+    {
+     "text": "it",
+     "start": 209,
+     "end": 211
+    },
+    {
+     "text": "had",
+     "start": 212,
+     "end": 215
+    },
+    {
+     "text": "no",
+     "start": 216,
+     "end": 218
+    },
+    {
+     "text": "pictures",
+     "start": 219,
+     "end": 227
+    },
+    {
+     "text": "or",
+     "start": 228,
+     "end": 230
+    },
+    {
+     "text": "conversations",
+     "start": 231,
+     "end": 244
+    },
+    {
+     "text": "in",
+     "start": 245,
+     "end": 247
+    },
+    {
+     "text": "it,",
+     "start": 248,
+     "end": 251
+    },
+    {
+     "text": "“and",
+     "start": 252,
+     "end": 256
+    },
+    {
+     "text": "what",
+     "start": 257,
+     "end": 261
+    },
+    {
+     "text": "is",
+     "start": 262,
+     "end": 264
+    },
+    {
+     "text": "the",
+     "start": 265,
+     "end": 268
+    },
+    {
+     "text": "use",
+     "start": 269,
+     "end": 272
+    },
+    {
+     "text": "of",
+     "start": 273,
+     "end": 275
+    },
+    {
+     "text": "a",
+     "start": 276,
+     "end": 277
+    },
+    {
+     "text": "book,”",
+     "start": 278,
+     "end": 284
+    },
+    {
+     "text": "thought",
+     "start": 285,
+     "end": 292
+    },
+    {
+     "text": "Alice",
+     "start": 293,
+     "end": 298
+    },
+    {
+     "text": "“without",
+     "start": 299,
+     "end": 307
+    },
+    {
+     "text": "pictures",
+     "start": 308,
+     "end": 316
+    },
+    {
+     "text": "or",
+     "start": 317,
+     "end": 319
+    },
+    {
+     "text": "conversations?”",
+     "start": 320,
+     "end": 335
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     62
+    ]
+   ]
+  },
+  {
+   "text": "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet.",
+   "words": [
+    {
+     "text": "There",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "was",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "nothing",
+     "start": 10,
+     "end": 17
+    },
+    {
+     "text": "so",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "text": "very",
+     "start": 21,
+     "end": 25
+    },
+    {
+     "text": "remarkable",
+     "start": 26,
+     "end": 36
+    },
+    {
+     "text": "in",
+     "start": 37,
+     "end": 39
+    },
+    {
+     "text": "that;",
+     "start": 40,
+     "end": 45
+    },
+    {
+     "text": "nor",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "text": "did",
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": "Alice",
+     "start": 54,
+     "end": 59
+    },
+    {
+     "text": "think",
+     "start": 60,
+     "end": 65
+    },
+    {
+     "text": "it",
+     "start": 66,
+     "end": 68
+    },
+    {
+     "text": "so",
+     "start": 69,
+     "end": 71
+    },
+    {
+     "text": "very",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "text": "much",
+     "start": 77,
+     "end": 81
+    },
+    {
+     "text": "out",
+     "start": 82,
+     "end": 85
+    },
+    {
+     "text": "of",
+     "start": 86,
+     "end": 88
+    },
+    {
+     "text": "the",
+     "start": 89,
+     "end": 92
+    },
+    {
+     "text": "way",
+     "start": 93,
+     "end": 96
+    },
+    {
+     "text": "to",
+     "start": 97,
+     "end": 99
+    },
+    {
+     "text": "hear",
+     "start": 100,
+     "end": 104
+    },
+    {
+     "text": "the",
+     "start": 105,
+     "end": 108
+    },
+    {
+     "text": "Rabbit",
+     "start": 109,
+     "end": 115
+    },
+    {
+     "text": "say",
+     "start": 116,
+     "end": 119
+    },
+    {
+     "text": "to",
+     "start": 120,
+     "end": 122
+    },
+    {
+     "text": "itself,",
+     "start": 123,
+     "end": 130
+    },
+    {
+     "text": "“Oh",
+     "start": 131,
+     "end": 134
+    },
+    {
+     "text": "dear!",
+     "start": 135,
+     "end": 140
+    },
+    {
+     "text": "Oh",
+     "start": 141,
+     "end": 143
+    },
+    {
+     "text": "dear!",
+     "start": 144,
+     "end": 149
+    },
+    {
+     "text": "I",
+     "start": 150,
+     "end": 151
+    },
+    {
+     "text": "shall",
+     "start": 152,
+     "end": 157
+    },
+    {
+     "text": "be",
+     "start": 158,
+     "end": 160
+    },
+    {
+     "text": "late!”",
+     "start": 161,
+     "end": 167
+    },
+    {
+     "text": "(when",
+     "start": 168,
+     "end": 173
+    },
+    {
+     "text": "she",
+     "start": 174,
+     "end": 177
+    },
+    {
+     "text": "thought",
+     "start": 178,
+     "end": 185
+    },
+    {
+     "text": "it",
+     "start": 186,
+     "end": 188
+    },
+    {
+     "text": "over",
+     "start": 189,
+     "end": 193
+    },
+    {
+     "text": "afterwards,",
+     "start": 194,
+     "end": 205
+    },
+    {
+     "text": "it",
+     "start": 206,
+     "end": 208
+    },
+    {
+     "text": "occurred",
+     "start": 209,
+     "end": 217
+    },
+    {
+     "text": "to",
+     "start": 218,
+     "end": 220
+    },
+    {
+     "text": "her",
+     "start": 221,
+     "end": 224
+    },
+    {
+     "text": "that",
+     "start": 225,
+     "end": 229
+    },
+    {
+     "text": "she",
+     "start": 230,
+     "end": 233
+    },
+    {
+     "text": "ought",
+     "start": 234,
+     "end": 239
+    },
+    {
+     "text": "to",
+     "start": 240,
+     "end": 242
+    },
+    {
+     "text": "have",
+     "start": 243,
+     "end": 247
+    },
+    {
+     "text": "wondered",
+     "start": 248,
+     "end": 256
+    },
+    {
+     "text": "at",
+     "start": 257,
+     "end": 259
+    },
+    {
+     "text": "this,",
+     "start": 260,
+     "end": 265
+    },
+    {
+     "text": "but",
+     "start": 266,
+     "end": 269
+    },
+    {
+     "text": "at",
+     "start": 270,
+     "end": 272
+    },
+    {
+     "text": "the",
+     "start": 273,
+     "end": 276
+    },
+    {
+     "text": "time",
+     "start": 277,
+     "end": 281
+    },
+    {
+     "text": "it",
+     "start": 282,
+     "end": 284
+    },
+    {
+     "text": "all",
+     "start": 285,
+     "end": 288
+    },
+    {
+     "text": "seemed",
+     "start": 289,
+     "end": 295
+    },
+    {
+     "text": "quite",
+     "start": 296,
+     "end": 301
+    },
+    {
+     "text": "natural);",
+     "start": 302,
+     "end": 311
+    },
+    {
+     "text": "but",
+     "start": 312,
+     "end": 315
+    },
+    {
+     "text": "when",
+     "start": 316,
+     "end": 320
+    },
+    {
+     "text": "the",
+     "start": 321,
+     "end": 324
+    },
+    {
+     "text": "Rabbit",
+     "start": 325,
+     "end": 331
+    },
+    {
+     "text": "actually",
+     "start": 332,
+     "end": 340
+    },
+    {
+     "text": "took",
+     "start": 341,
+     "end": 345
+    },
+    {
+     "text": "a",
+     "start": 346,
+     "end": 347
+    },
+    {
+     "text": "watch",
+     "start": 348,
+     "end": 353
+    },
+    {
+     "text": "out",
+     "start": 354,
+     "end": 357
+    },
+    {
+     "text": "of",
+     "start": 358,
+     "end": 360
+    },
+    {
+     "text": "its",
+     "start": 361,
+     "end": 364
+    },
+    {
+     "text": "waistcoat-pocket,",
+     "start": 365,
+     "end": 382
+    },
+    {
+     "text": "and",
+     "start": 383,
+     "end": 386
+    },
+    {
+     "text": "looked",
+     "start": 387,
+     "end": 393
+    },
+    {
+     "text": "at",
+     "start": 394,
+     "end": 396
+    },
+    {
+     "text": "it,",
+     "start": 397,
+     "end": 400
+    },
+    {
+     "text": "and",
+     "start": 401,
+     "end": 404
+    },
+    {
+     "text": "then",
+     "start": 405,
+     "end": 409
+    },
+    {
+     "text": "hurried",
+     "start": 410,
+     "end": 417
+    },
+    {
+     "text": "on,",
+     "start": 418,
+     "end": 421
+    },
+    {
+     "text": "Alice",
+     "start": 422,
+     "end": 427
+    },
+    {
+     "text": "started",
+     "start": 428,
+     "end": 435
+    },
+    {
+     "text": "to",
+     "start": 436,
+     "end": 438
+    },
+    {
+     "text": "her",
+     "start": 439,
+     "end": 442
+    },
+    {
+     "text": "feet.",
+     "start": 443,
+     "end": 448
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     29
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     31,
+     87
+    ]
+   ]
+  },
+  {
+   "text": "Arabic مرحبا بالعالم. Hebrew שלום עולם. Hindi नमस्ते दुनिया। Thai สวัสดีชาวโลก",
+   "words": [
+    {
+     "text": "Arabic",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "مرحبا",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "text": "بالعالم.",
+     "start": 13,
+     "end": 21
+    },
+    {
+     "text": "Hebrew",
+     "start": 22,
+     "end": 28
+    },
+    {
+     "text": "שלום",
+     "start": 29,
+     "end": 33
+    },
+    {
+     "text": "עולם.",
+     "start": 34,
+     "end": 39
+    },
+    {
+     "text": "Hindi",
+     "start": 40,
+     "end": 45
+    },
+    {
+     "text": "नमस्ते",
+     "start": 46,
+     "end": 52
+    },
+    {
+     "text": "दुनिया।",
+     "start": 53,
+     "end": 60
+    },
+    {
+     "text": "Thai",
+     "start": 61,
+     "end": 65
+    },
+    {
+     "text": "สวัสดีชาวโลก",
+     "start": 66,
+     "end": 78
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Roman numerals: Henry VIII, Louis XIV. Initials: J.K. Rowling, T. S. Eliot, e. e. cummings.",
+   "words": [
+    {
+     "text": "Roman",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "numerals:",
+     "start": 6,
+     "end": 15
+    },
+    {
+     "text": "Henry",
+     "start": 16,
+     "end": 21
+    },
+    {
+     "text": "VIII,",
+     "start": 22,
+     "end": 27
+    },
+    {
+     "text": "Louis",
+     "start": 28,
+     "end": 33
+    },
+    {
+     "text": "XIV.",
+     "start": 34,
+     "end": 38
+    },
+    {
+     "text": "Initials:",
+     "start": 39,
+     "end": 48
+    },
+    {
+     "text": "J.K.",
+     "start": 49,
+     "end": 53
+    },
+    {
+     "text": "Rowling,",
+     "start": 54,
+     "end": 62
+    },
+    {
+     "text": "T.",
+     "start": 63,
+     "end": 65
+    },
+    {
+     "text": "S.",
+     "start": 66,
+     "end": 68
+    },
+    {
+     "text": "Eliot,",
+     "start": 69,
+     "end": 75
+    },
+    {
+     "text": "e.",
+     "start": 76,
+     "end": 78
+    },
+    {
+     "text": "e.",
+     "start": 79,
+     "end": 81
+    },
+    {
+     "text": "cummings.",
+     "start": 82,
+     "end": 91
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     15
+    ]
+   ]
+  },
+  {
+   "text": "Ph.D. M.D. B.Sc. a.k.a. etc. et al. Inc. Ltd. Co. Jr. Sr. Gen. Col. Capt. Lt. Sgt. Rev. Hon. Messrs. Mt. Everest.",
+   "words": [
+    {
+     "text": "Ph.D.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "M.D.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "text": "B.Sc.",
+     "start": 11,
+     "end": 16
+    },
+    {
+     "text": "a.k.a.",
+     "start": 17,
+     "end": 23
+    },
+    {
+     "text": "etc.",
+     "start": 24,
+     "end": 28
+    },
+    {
+     "text": "et",
+     "start": 29,
+     "end": 31
+    },
+    {
+     "text": "al.",
+     "start": 32,
+     "end": 35
+    },
+    {
+     "text": "Inc.",
+     "start": 36,
+     "end": 40
+    },
+    {
+     "text": "Ltd.",
+     "start": 41,
+     "end": 45
+    },
+    {
+     "text": "Co.",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "text": "Jr.",
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": "Sr.",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "text": "Gen.",
+     "start": 58,
+     "end": 62
+    },
+    {
+     "text": "Col.",
+     "start": 63,
+     "end": 67
+    },
+    {
+     "text": "Capt.",
+     "start": 68,
+     "end": 73
+    },
+    {
+     "text": "Lt.",
+     "start": 74,
+     "end": 77
+    },
+    {
+     "text": "Sgt.",
+     "start": 78,
+     "end": 82
+    },
+    {
+     "text": "Rev.",
+     "start": 83,
+     "end": 87
+    },
+    {
+     "text": "Hon.",
+     "start": 88,
+     "end": 92
+    },
+    {
+     "text": "Messrs.",
+     "start": 93,
+     "end": 100
+    },
+    {
+     "text": "Mt.",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "text": "Everest.",
+     "start": 105,
+     "end": 113
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     22
+    ]
+   ]
+  },
+  {
+   "text": "\"'(“Nested openers and closers.”)'\" Next.",
+   "words": [
+    {
+     "text": "\"'(“Nested",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "openers",
+     "start": 11,
+     "end": 18
+    },
+    {
+     "text": "and",
+     "start": 19,
+     "end": 22
+    },
+    {
+     "text": "closers.”)'\"",
+     "start": 23,
+     "end": 35
+    },
+    {
+     "text": "Next.",
+     "start": 36,
+     "end": 41
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "control\u0001chars\u001candnel line para narrow math　ideographic ogham end",
+   "words": [
+    {
+     "text": "control\u0001chars\u001candnel",
+     "start": 0,
+     "end": 21
+    },
+    {
+     "text": "line",
+     "start": 22,
+     "end": 26
+    },
+    {
+     "text": "para",
+     "start": 27,
+     "end": 31
+    },
+    {
+     "text": "narrow",
+     "start": 32,
+     "end": 38
+    },
+    {
+     "text": "math",
+     "start": 39,
+     "end": 43
+    },
+    {
+     "text": "ideographic",
+     "start": 44,
+     "end": 55
+    },
+    {
+     "text": "ogham",
+     "start": 56,
+     "end": 61
+    },
+    {
+     "text": "end",
+     "start": 62,
+     "end": 65
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     8
+    ]
+   ]
+  },
+  {
+   "text": "soft­hyphen and combining é accent and zero‍joiner and ́lonecombining",
+   "words": [
+    {
+     "text": "soft­hyphen",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "and",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "text": "combining",
+     "start": 16,
+     "end": 25
+    },
+    {
+     "text": "é",
+     "start": 26,
+     "end": 28
+    },
+    {
+     "text": "accent",
+     "start": 29,
+     "end": 35
+    },
+    {
+     "text": "and",
+     "start": 36,
+     "end": 39
+    },
+    {
+     "text": "zero‍joiner",
+     "start": 40,
+     "end": 51
+    },
+    {
+     "text": "and",
+     "start": 52,
+     "end": 55
+    },
+    {
+     "text": "́lonecombining",
+     "start": 56,
+     "end": 70
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     9
+    ]
+   ]
+  },
+  {
+   "text": "[link](http://x.y) and **bold** and _italic_ and `code` and <b>tag</b> and &amp; entity.",
+   "words": [
+    {
+     "text": "[link](http://x.y)",
+     "start": 0,
+     "end": 18
+    },
+    {
+     "text": "and",
+     "start": 19,
+     "end": 22
+    },
+    {
+     "text": "**bold**",
+     "start": 23,
+     "end": 31
+    },
+    {
+     "text": "and",
+     "start": 32,
+     "end": 35
+    },
+    {
+     "text": "_italic_",
+     "start": 36,
+     "end": 44
+    },
+    {
+     "text": "and",
+     "start": 45,
+     "end": 48
+    },
+    {
+     "text": "`code`",
+     "start": 49,
+     "end": 55
+    },
+    {
+     "text": "and",
+     "start": 56,
+     "end": 59
+    },
+    {
+     "text": "<b>tag</b>",
+     "start": 60,
+     "end": 70
+    },
+    {
+     "text": "and",
+     "start": 71,
+     "end": 74
+    },
+    {
+     "text": "&amp;",
+     "start": 75,
+     "end": 80
+    },
+    {
+     "text": "entity.",
+     "start": 81,
+     "end": 88
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  {
+   "text": ":(Σ”Mr   no",
+   "words": [
+    {
+     "text": ":(Σ”Mr",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "no",
+     "start": 9,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "p.m[a5»No  ",
+   "words": [
+    {
+     "text": "p.m[a5»No",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "U.S&\n’éA—» 😀 stp.m %p.mWord  ?dra » 5dr",
+   "words": [
+    {
+     "text": "U.S&",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "’éA—",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "text": "stp.m",
+     "start": 14,
+     "end": 19
+    },
+    {
+     "text": "%p.mWord",
+     "start": 20,
+     "end": 28
+    },
+    {
+     "text": "?dra",
+     "start": 30,
+     "end": 34
+    },
+    {
+     "text": "5dr",
+     "start": 37,
+     "end": 40
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "“Z!&dr",
+   "words": [
+    {
+     "text": "“Z!&dr",
+     "start": 0,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "p.mp.mnoword(e.gwordno&.",
+   "words": [
+    {
+     "text": "p.mp.mnoword(e.gwordno&.",
+     "start": 0,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "aMr$«(;中:\t\t $- ",
+   "words": [
+    {
+     "text": "aMr$«(;中:",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ae.g“ ;.$[\"5i.eNo中…»\t… Word?\n[b—no”U.S\n\n",
+   "words": [
+    {
+     "text": "ae.g“",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": ";.$[\"5i.eNo中…»",
+     "start": 6,
+     "end": 20
+    },
+    {
+     "text": "Word?",
+     "start": 23,
+     "end": 28
+    },
+    {
+     "text": "[b—",
+     "start": 29,
+     "end": 32
+    },
+    {
+     "text": "no”U.S",
+     "start": 32,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "Word\" st!b -]’WordNo…!No‘b.\t",
+   "words": [
+    {
+     "text": "Word\"",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "st!b",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "text": "-]’WordNo…!No‘b.",
+     "start": 11,
+     "end": 27
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "A Σ :\n42–\":",
+   "words": [
+    {
+     "text": "A",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "Σ",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "text": "42–\":",
+     "start": 6,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "—b’!i.eword,[ßi.est \t",
+   "words": [
+    {
+     "text": "b’!i.eword,[ßi.est",
+     "start": 1,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "IWordIno",
+   "words": [
+    {
+     "text": "IWordIno",
+     "start": 0,
+     "end": 8
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "U.S.st[A ’—”[ Σno”no:[“Z",
+   "words": [
+    {
+     "text": "U.S.st[A",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "Σno”no:[“Z",
+     "start": 14,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "'中NoNo“’e.g‘Word );….?\t.3rd &\n\ndr“!—- \t'",
+   "words": [
+    {
+     "text": "'中NoNo“’e.g‘Word",
+     "start": 0,
+     "end": 16
+    },
+    {
+     "text": ".3rd",
+     "start": 23,
+     "end": 27
+    },
+    {
+     "text": "dr“!—",
+     "start": 31,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr( No;“é\"3rdword",
+   "words": [
+    {
+     "text": "Mr(",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "No;“é\"3rdword",
+     "start": 4,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".NoNo—,\n(\t‘'-ß,—😀i.eΣNoa—.])5st%3rd…I",
+   "words": [
+    {
+     "text": ".NoNo—",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "‘'-ß,—",
+     "start": 10,
+     "end": 16
+    },
+    {
+     "text": "😀i.eΣNoa—",
+     "start": 16,
+     "end": 26
+    },
+    {
+     "text": ".])5st%3rd…I",
+     "start": 26,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " A A«no\n\n—",
+   "words": [
+    {
+     "text": "A",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "text": "A«no",
+     "start": 3,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "WordU.S\"中😀Z”?‘—😀:",
+   "words": [
+    {
+     "text": "WordU.S\"中😀Z”?‘—",
+     "start": 0,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "no“p.mMr’  &no",
+   "words": [
+    {
+     "text": "no“p.mMr’",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "&no",
+     "start": 11,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".ß\",3rd] -\n\n-a  ß“ é3rd –Mr\né   42中A中 ",
+   "words": [
+    {
+     "text": ".ß\",3rd]",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "-a",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "text": "ß“",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "text": "é3rd",
+     "start": 19,
+     "end": 23
+    },
+    {
+     "text": "–Mr",
+     "start": 24,
+     "end": 27
+    },
+    {
+     "text": "é",
+     "start": 28,
+     "end": 29
+    },
+    {
+     "text": "42中A中",
+     "start": 32,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "text": "«Word42",
+   "words": [
+    {
+     "text": "«Word42",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "U.S?«",
+   "words": [
+    {
+     "text": "U.S?«",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "st $ —U.SU.S——‘. Wordst5 ",
+   "words": [
+    {
+     "text": "st",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "U.SU.S——",
+     "start": 6,
+     "end": 14
+    },
+    {
+     "text": "Wordst5",
+     "start": 17,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "a  »:st",
+   "words": [
+    {
+     "text": "a",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "»:st",
+     "start": 3,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "ΣU.SA:,Word  &中&—st…5» 中…p.m.No",
+   "words": [
+    {
+     "text": "ΣU.SA:,Word",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "&中&—",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "text": "st…5»",
+     "start": 17,
+     "end": 22
+    },
+    {
+     "text": "中…p.m.No",
+     "start": 23,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "😀",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "Σdr中ß!Z中no5–—[.’5‘[中”’.—",
+   "words": [
+    {
+     "text": "Σdr中ß!Z中no5–—",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "[.’5‘[中”’.—",
+     "start": 13,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ")Mr—5\tMr\n“Z3rd(\t—A\n\nWord .42 &",
+   "words": [
+    {
+     "text": ")Mr—",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "5",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "text": "Mr",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "text": "“Z3rd(",
+     "start": 9,
+     "end": 15
+    },
+    {
+     "text": "A",
+     "start": 17,
+     "end": 18
+    },
+    {
+     "text": "Word",
+     "start": 20,
+     "end": 24
+    },
+    {
+     "text": ".42",
+     "start": 25,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "text": "p.m— .;. . 5—»\n\nU.S.—:b ;’,Σp.m‘ZAWord",
+   "words": [
+    {
+     "text": "p.m—",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "5—",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "text": "U.S.—",
+     "start": 16,
+     "end": 21
+    },
+    {
+     "text": ":b",
+     "start": 21,
+     "end": 23
+    },
+    {
+     "text": ";’,Σp.m‘ZAWord",
+     "start": 24,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "…”No,\tNo!?Σb?Σai.e(-\n.",
+   "words": [
+    {
+     "text": "…”No,",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "No!?Σb?Σai.e(-",
+     "start": 6,
+     "end": 20
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "’😀–U.SAe.g ßNo’(I$Word…5» ;  3rd5  »‘:Mr",
+   "words": [
+    {
+     "text": "’😀–U.SAe.g",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "ßNo’(I$Word…5»",
+     "start": 12,
+     "end": 26
+    },
+    {
+     "text": "3rd5",
+     "start": 30,
+     "end": 34
+    },
+    {
+     "text": "»‘:Mr",
+     "start": 36,
+     "end": 41
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "I’éNo(3rdA :–—«dr 😀?i.e$p.mΣ\n",
+   "words": [
+    {
+     "text": "I’éNo(3rdA",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "«dr",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "😀?i.e$p.mΣ",
+     "start": 18,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "\na5Σ%'st\twordWord—«5中:no.42dr INo.Σ’5!noWordp.m",
+   "words": [
+    {
+     "text": "a5Σ%'st",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "text": "wordWord—",
+     "start": 9,
+     "end": 18
+    },
+    {
+     "text": "«5中:no.42dr",
+     "start": 18,
+     "end": 29
+    },
+    {
+     "text": "INo.Σ’5!noWordp.m",
+     "start": 30,
+     "end": 47
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "« …,",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "42  ",
+   "words": [
+    {
+     "text": "42",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "-I;$.;':– éU.S😀‘",
+   "words": [
+    {
+     "text": "-I;$.;':–",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "éU.S😀‘",
+     "start": 10,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "noe.g3rd-No  Mr])‘—'–i.eßMr'st\n\nnoe.gi.e;ß.\"3rd  ",
+   "words": [
+    {
+     "text": "noe.g3rd-No",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "Mr])‘—",
+     "start": 13,
+     "end": 19
+    },
+    {
+     "text": "'–i.eßMr'st",
+     "start": 19,
+     "end": 30
+    },
+    {
+     "text": "noe.gi.e;ß.\"3rd",
+     "start": 32,
+     "end": 47
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "[ »Σst“42—no😀a”stno(42 .,[Word–i.e",
+   "words": [
+    {
+     "text": "»Σst“42—",
+     "start": 2,
+     "end": 10
+    },
+    {
+     "text": "no😀a”stno(42",
+     "start": 10,
+     "end": 23
+    },
+    {
+     "text": ".,[Word–i.e",
+     "start": 24,
+     "end": 35
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "dr«U.SΣ'$’Mr\n\n,.word…b",
+   "words": [
+    {
+     "text": "dr«U.SΣ'$’Mr",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": ",.word…b",
+     "start": 14,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "no%,,!Z[''中&ß )42”Ie.g\n5((WordNo3rdAe.g wordΣ",
+   "words": [
+    {
+     "text": "no%,,!Z[''中&ß",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": ")42”Ie.g",
+     "start": 14,
+     "end": 22
+    },
+    {
+     "text": "5((WordNo3rdAe.g",
+     "start": 23,
+     "end": 39
+    },
+    {
+     "text": "wordΣ",
+     "start": 40,
+     "end": 45
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "’😀]:$‘",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".3rd",
+   "words": [
+    {
+     "text": ".3rd",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "😀-&42-\n»\t ZU.SU.Sword—Word",
+   "words": [
+    {
+     "text": "😀-&42-",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "ZU.SU.Sword—",
+     "start": 11,
+     "end": 23
+    },
+    {
+     "text": "Word",
+     "start": 23,
+     "end": 27
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "中U.S‘”,st",
+   "words": [
+    {
+     "text": "中U.S‘”,st",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "‘[—%Noe.g]–(Z e.g Mr']A— é!,3rd%drb:",
+   "words": [
+    {
+     "text": "%Noe.g]–(Z",
+     "start": 3,
+     "end": 13
+    },
+    {
+     "text": "e.g",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "Mr']A—",
+     "start": 18,
+     "end": 24
+    },
+    {
+     "text": "é!,3rd%drb:",
+     "start": 25,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "p.m.-st  ?)",
+   "words": [
+    {
+     "text": "p.m.-st",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "中Word $&.\".—中\"a”–[i.e",
+   "words": [
+    {
+     "text": "中Word",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "中\"a”–[i.e",
+     "start": 12,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "»U.S(%no中“…–!  )b Z\t word 42-\nΣ“\nΣ—3rd",
+   "words": [
+    {
+     "text": "»U.S(%no中“…–!",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": ")b",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "text": "Z",
+     "start": 18,
+     "end": 19
+    },
+    {
+     "text": "word",
+     "start": 21,
+     "end": 25
+    },
+    {
+     "text": "42-",
+     "start": 26,
+     "end": 29
+    },
+    {
+     "text": "Σ“",
+     "start": 30,
+     "end": 32
+    },
+    {
+     "text": "Σ—",
+     "start": 33,
+     "end": 35
+    },
+    {
+     "text": "3rd",
+     "start": 35,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     8
+    ]
+   ]
+  },
+  {
+   "text": "Word$中”p.mU.S.no",
+   "words": [
+    {
+     "text": "Word$中”p.mU.S.no",
+     "start": 0,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ßi.e:a中?ßI.?‘?“A  »\"–3rd",
+   "words": [
+    {
+     "text": "ßi.e:a中?ßI.?‘?“A",
+     "start": 0,
+     "end": 16
+    },
+    {
+     "text": "»\"–3rd",
+     "start": 18,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "–ste.g”!é$… \n\n—— 42",
+   "words": [
+    {
+     "text": "–ste.g”!é$…",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "42",
+     "start": 17,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "-”–;–-p.m-Z5",
+   "words": [
+    {
+     "text": "-”–;–-p.m-Z5",
+     "start": 0,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "i.e»Word!%5:(\n\n‘ ”–!😀",
+   "words": [
+    {
+     "text": "i.e»Word!%5:(",
+     "start": 0,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "5!\n;-bno:”»Word( U.Si.e;$‘”WordZ%",
+   "words": [
+    {
+     "text": "5!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": ";-bno:”»Word(",
+     "start": 3,
+     "end": 16
+    },
+    {
+     "text": "U.Si.e;$‘”WordZ%",
+     "start": 17,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".i.e5st]\t",
+   "words": [
+    {
+     "text": ".i.e5st]",
+     "start": 0,
+     "end": 8
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "….»?:»42no \"  $(p.méZ",
+   "words": [
+    {
+     "text": "….»?:»42no",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "$(p.méZ",
+     "start": 14,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "(”?,e.g\"a–\"Σ!’word,%\n:[\"aai.eU.S—$",
+   "words": [
+    {
+     "text": "(”?,e.g\"a–\"Σ!’word,%",
+     "start": 0,
+     "end": 20
+    },
+    {
+     "text": ":[\"aai.eU.S—",
+     "start": 21,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Zb'e.g3rd”;",
+   "words": [
+    {
+     "text": "Zb'e.g3rd”;",
+     "start": 0,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "‘»\"' 3rd42.\n ",
+   "words": [
+    {
+     "text": "3rd42.",
+     "start": 5,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "U.S中?’word中 —ßMrp.méU.S—…”—😀,3rdZaadr.,»)",
+   "words": [
+    {
+     "text": "U.S中?’word中",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "ßMrp.méU.S—",
+     "start": 13,
+     "end": 24
+    },
+    {
+     "text": "😀,3rdZaadr.,»)",
+     "start": 27,
+     "end": 42
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": " ;noNo‘\nß--No\" &:3rd5.–word.  $$]noaß  ",
+   "words": [
+    {
+     "text": ";noNo‘",
+     "start": 1,
+     "end": 7
+    },
+    {
+     "text": "ß--No\"",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "&:3rd5.–word.",
+     "start": 15,
+     "end": 28
+    },
+    {
+     "text": "$$]noaß",
+     "start": 30,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "(»Word ”—no…noZ中",
+   "words": [
+    {
+     "text": "(»Word",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "no…noZ中",
+     "start": 9,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".ép.m-3rd, [%) !\n\n",
+   "words": [
+    {
+     "text": ".ép.m-3rd,",
+     "start": 0,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "$中! .—ß \t Zb\"",
+   "words": [
+    {
+     "text": "$中!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "ß",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "text": "Zb\"",
+     "start": 10,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "ß' 5中]?p.mword5a é&word\"$ »»i.eMr3rd\t",
+   "words": [
+    {
+     "text": "ß'",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "5中]?p.mword5a",
+     "start": 3,
+     "end": 16
+    },
+    {
+     "text": "é&word\"$",
+     "start": 17,
+     "end": 25
+    },
+    {
+     "text": "»»i.eMr3rd",
+     "start": 26,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "—).]–‘WordΣ‘–p.mßword…drßMr st😀Σ-noA",
+   "words": [
+    {
+     "text": ").]–‘WordΣ‘–p.mßword…drßMr",
+     "start": 1,
+     "end": 27
+    },
+    {
+     "text": "st😀Σ-noA",
+     "start": 28,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "(,«noWord!a  ",
+   "words": [
+    {
+     "text": "(,«noWord!a",
+     "start": 0,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Mr.—»",
+   "words": [
+    {
+     "text": "Mr.—",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "”wordMr",
+   "words": [
+    {
+     "text": "”wordMr",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "I(\"\t]\n\nword  [[ ",
+   "words": [
+    {
+     "text": "I(\"",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "word",
+     "start": 7,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "…中ai.e\t'\ndr]\n\n”;».;]I",
+   "words": [
+    {
+     "text": "…中ai.e",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "dr]",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "”;».;]I",
+     "start": 14,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "3rd\n\"bword—]e.g.!中drZ;::a«—.No’p.m",
+   "words": [
+    {
+     "text": "3rd",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "\"bword—",
+     "start": 4,
+     "end": 11
+    },
+    {
+     "text": "]e.g.!中drZ;::a«—",
+     "start": 11,
+     "end": 27
+    },
+    {
+     "text": ".No’p.m",
+     "start": 27,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "U.S.[Z —I!\tZ",
+   "words": [
+    {
+     "text": "U.S.[Z",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "I!",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "text": "Z",
+     "start": 11,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "e.g 中Mr » ",
+   "words": [
+    {
+     "text": "e.g",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "中Mr",
+     "start": 4,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "  (",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".dr[ be.g",
+   "words": [
+    {
+     "text": ".dr[",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "be.g",
+     "start": 5,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "  (",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "…%—3rd.3rd\t\n\ti.e’!é?Z ,Z",
+   "words": [
+    {
+     "text": "3rd.3rd",
+     "start": 3,
+     "end": 10
+    },
+    {
+     "text": "i.e’!é?Z",
+     "start": 13,
+     "end": 21
+    },
+    {
+     "text": ",Z",
+     "start": 22,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".3rdU.S…😀e.g\"5%WordΣ",
+   "words": [
+    {
+     "text": ".3rdU.S…😀e.g\"5%WordΣ",
+     "start": 0,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ")$…  ",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "42",
+   "words": [
+    {
+     "text": "42",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "  —dr:\n\np.m»word– ——st ’😀 Z(e.g;”%‘",
+   "words": [
+    {
+     "text": "dr:",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "text": "p.m»word–",
+     "start": 8,
+     "end": 17
+    },
+    {
+     "text": "st",
+     "start": 20,
+     "end": 22
+    },
+    {
+     "text": "Z(e.g;”%‘",
+     "start": 27,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "p.m”%…!😀Word;\t",
+   "words": [
+    {
+     "text": "p.m”%…!😀Word;",
+     "start": 0,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ß42U.S,”'42i.e\tΣ42A中‘3rd",
+   "words": [
+    {
+     "text": "ß42U.S,”'42i.e",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "Σ42A中‘3rd",
+     "start": 15,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ";p.mU.Sword%%\"Word)",
+   "words": [
+    {
+     "text": ";p.mU.Sword%%\"Word)",
+     "start": 0,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " «noaΣno\n",
+   "words": [
+    {
+     "text": "«noaΣno",
+     "start": 1,
+     "end": 8
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "!e.g‘é.  Σ (e.g.!",
+   "words": [
+    {
+     "text": "!e.g‘é.",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "Σ",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "text": "(e.g.!",
+     "start": 11,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "\n»[$?",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "a",
+   "words": [
+    {
+     "text": "a",
+     "start": 0,
+     "end": 1
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "'Σ:\n\nb$ i.e(3rd]ßNo ",
+   "words": [
+    {
+     "text": "'Σ:",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "b$",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "text": "i.e(3rd]ßNo",
+     "start": 8,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "3rd:p.m éA\"&‘Word ,—' \"b»«ßst",
+   "words": [
+    {
+     "text": "3rd:p.m",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "éA\"&‘Word",
+     "start": 8,
+     "end": 17
+    },
+    {
+     "text": "\"b»«ßst",
+     "start": 22,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "[😀\t53rd—\"5Mr — ’%\t-3rd? ",
+   "words": [
+    {
+     "text": "53rd—",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "text": "\"5Mr",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "text": "-3rd?",
+     "start": 19,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "drword—bdr]NoΣ😀%%\"«“[‘e.g»—«p.m'dri.eé—a 42",
+   "words": [
+    {
+     "text": "drword—",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "bdr]NoΣ😀%%\"«“[‘e.g»—",
+     "start": 7,
+     "end": 28
+    },
+    {
+     "text": "«p.m'dri.eé—",
+     "start": 28,
+     "end": 40
+    },
+    {
+     "text": "a",
+     "start": 40,
+     "end": 41
+    },
+    {
+     "text": "42",
+     "start": 42,
+     "end": 44
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "drΣ“ZWord”.42I–.(i.eI",
+   "words": [
+    {
+     "text": "drΣ“ZWord”.42I–.(i.eI",
+     "start": 0,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "b]’,[Word ]中Mr«",
+   "words": [
+    {
+     "text": "b]’,[Word",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "]中Mr«",
+     "start": 10,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Nop.m&e.g- U.S \n\nA5\t‘…»3rdß !'( 中U.S😀nodr) ]",
+   "words": [
+    {
+     "text": "Nop.m&e.g-",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "U.S",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "text": "A5",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "text": "‘…»3rdß",
+     "start": 20,
+     "end": 27
+    },
+    {
+     "text": "中U.S😀nodr)",
+     "start": 32,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "‘Mr%)No‘no",
+   "words": [
+    {
+     "text": "‘Mr%)No‘no",
+     "start": 0,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—  !sti.eß5(-! ZΣß%$42]]ß:&U.S?’dr dr",
+   "words": [
+    {
+     "text": "!sti.eß5(-!",
+     "start": 3,
+     "end": 14
+    },
+    {
+     "text": "ZΣß%$42]]ß:&U.S?’dr",
+     "start": 15,
+     "end": 34
+    },
+    {
+     "text": "dr",
+     "start": 35,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "(»$:.5 !\n!; .5b‘$[ U.Sno:I,sté",
+   "words": [
+    {
+     "text": "(»$:.5",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": ".5b‘$[",
+     "start": 12,
+     "end": 18
+    },
+    {
+     "text": "U.Sno:I,sté",
+     "start": 19,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "drA…«U.S»ß. \n3rdßΣ😀‘p.m\t",
+   "words": [
+    {
+     "text": "drA…«U.S»ß.",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "3rdßΣ😀‘p.m",
+     "start": 13,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Z%(IΣ’)-é –&Word] ;$No\t[no'Mr?st%’",
+   "words": [
+    {
+     "text": "Z%(IΣ’)-é",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "–&Word]",
+     "start": 10,
+     "end": 17
+    },
+    {
+     "text": ";$No",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": "[no'Mr?st%’",
+     "start": 23,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "—? &aA\n]“; \n\nNostΣ5)no[  Mr3rd drWordword“–:",
+   "words": [
+    {
+     "text": "&aA",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "text": "NostΣ5)no[",
+     "start": 13,
+     "end": 23
+    },
+    {
+     "text": "Mr3rd",
+     "start": 25,
+     "end": 30
+    },
+    {
+     "text": "drWordword“–:",
+     "start": 31,
+     "end": 44
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "&",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "p.mßword\n:&U.S»b😀:I\n \ti.e%-$é,\n3rda«word😀 ",
+   "words": [
+    {
+     "text": "p.mßword",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": ":&U.S»b😀:I",
+     "start": 9,
+     "end": 20
+    },
+    {
+     "text": "i.e%-$é,",
+     "start": 23,
+     "end": 31
+    },
+    {
+     "text": "3rda«word😀",
+     "start": 32,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " —?' –$Σ:(…\t $ bA—A5a ",
+   "words": [
+    {
+     "text": "–$Σ:(…",
+     "start": 5,
+     "end": 11
+    },
+    {
+     "text": "bA—",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "text": "A5a",
+     "start": 18,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr' [\n!i.e«“',i.est'%st!”\"U.S42I",
+   "words": [
+    {
+     "text": "Mr'",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "!i.e«“',i.est'%st!”\"U.S42I",
+     "start": 6,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "A$",
+   "words": [
+    {
+     "text": "A$",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " %a-",
+   "words": [
+    {
+     "text": "%a-",
+     "start": 1,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ",]p.mdrword'b-A5 ”Σa?\" —42ß",
+   "words": [
+    {
+     "text": ",]p.mdrword'b-A5",
+     "start": 0,
+     "end": 16
+    },
+    {
+     "text": "”Σa?\"",
+     "start": 17,
+     "end": 22
+    },
+    {
+     "text": "42ß",
+     "start": 24,
+     "end": 27
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "p.m]& [é  \ndrZ\n—, ",
+   "words": [
+    {
+     "text": "p.m]&",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "[é",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "text": "drZ",
+     "start": 11,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "&[ß‘)\"\t&» a»-3rd$55b42Σb.Z éΣ’",
+   "words": [
+    {
+     "text": "&[ß‘)\"",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "a»-3rd$55b42Σb.Z",
+     "start": 10,
+     "end": 26
+    },
+    {
+     "text": "éΣ’",
+     "start": 27,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "AΣMr“  .  5é",
+   "words": [
+    {
+     "text": "AΣMr“",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "5é",
+     "start": 10,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "p.m—««p.m…‘“i.e;;A–[’p.m“Mr:Z’,\"$e.g!i.ei.eZ",
+   "words": [
+    {
+     "text": "p.m—",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "««p.m…‘“i.e;;A–[’p.m“Mr:Z’,\"$e.g!i.ei.eZ",
+     "start": 4,
+     "end": 44
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Word,»",
+   "words": [
+    {
+     "text": "Word,»",
+     "start": 0,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "]\"b»\n\n. ",
+   "words": [
+    {
+     "text": "]\"b»",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "\t.–",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "😀’&'-\tZ–‘U.S“wordi.eI\n\n;e.g!“",
+   "words": [
+    {
+     "text": "Z–‘U.S“wordi.eI",
+     "start": 7,
+     "end": 22
+    },
+    {
+     "text": ";e.g!“",
+     "start": 24,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "—st\n\np.m.:ß",
+   "words": [
+    {
+     "text": "st",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "text": "p.m.:ß",
+     "start": 5,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Σ,…Ze.g Word",
+   "words": [
+    {
+     "text": "Σ,…Ze.g",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "Word",
+     "start": 8,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "]\nWord]é!bb-:—a–I–A中:]I.&中a%p.m",
+   "words": [
+    {
+     "text": "Word]é!bb-:—",
+     "start": 2,
+     "end": 14
+    },
+    {
+     "text": "a–I–A中:]I.&中a%p.m",
+     "start": 14,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "..U.Séno.42no.”A",
+   "words": [
+    {
+     "text": "..U.Séno.42no.”A",
+     "start": 0,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "‘%😀",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "(»'😀-\n\n\n\n😀.no p.mdr «U.S”No) ’%[dr[",
+   "words": [
+    {
+     "text": "😀.no",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "text": "p.mdr",
+     "start": 16,
+     "end": 21
+    },
+    {
+     "text": "«U.S”No)",
+     "start": 22,
+     "end": 30
+    },
+    {
+     "text": "’%[dr[",
+     "start": 31,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " $& ”",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".ß\n\nΣ\n)‘—No é",
+   "words": [
+    {
+     "text": ".ß",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "Σ",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "text": "No",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "é",
+     "start": 12,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "[.3rd«:5\"-中«\n?]中)—  stZ",
+   "words": [
+    {
+     "text": "[.3rd«:5\"-中«",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "?]中)—",
+     "start": 13,
+     "end": 18
+    },
+    {
+     "text": "stZ",
+     "start": 20,
+     "end": 23
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Word",
+   "words": [
+    {
+     "text": "Word",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ")Aword'no[:‘) st42: No\n\nA42–é",
+   "words": [
+    {
+     "text": ")Aword'no[:‘)",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "st42:",
+     "start": 14,
+     "end": 19
+    },
+    {
+     "text": "No",
+     "start": 20,
+     "end": 22
+    },
+    {
+     "text": "A42–é",
+     "start": 24,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": ":—?«éMr“中]”😀 I(%)]5ß.\n",
+   "words": [
+    {
+     "text": "?«éMr“中]”😀",
+     "start": 2,
+     "end": 13
+    },
+    {
+     "text": "I(%)]5ß.",
+     "start": 14,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\n  st[aIWord 😀—;  No\tst Z; 😀 ap.m3rd]",
+   "words": [
+    {
+     "text": "st[aIWord",
+     "start": 3,
+     "end": 12
+    },
+    {
+     "text": "No",
+     "start": 19,
+     "end": 21
+    },
+    {
+     "text": "st",
+     "start": 22,
+     "end": 24
+    },
+    {
+     "text": "Z;",
+     "start": 25,
+     "end": 27
+    },
+    {
+     "text": "ap.m3rd]",
+     "start": 31,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "Mr&No",
+   "words": [
+    {
+     "text": "Mr&No",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "](MrNo«»nono\" i.e ‘word3rdI»?\n\n\" :,“:.:[ ",
+   "words": [
+    {
+     "text": "](MrNo«»nono\"",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "i.e",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "‘word3rdI»?",
+     "start": 18,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "bMr“ \n\n\n\n'é\t»“ΣMrI»'Z5I‘A ",
+   "words": [
+    {
+     "text": "bMr“",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "'é",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "»“ΣMrI»'Z5I‘A",
+     "start": 12,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": " Σno",
+   "words": [
+    {
+     "text": "Σno",
+     "start": 1,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "«",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "(‘!Z% \"“",
+   "words": [
+    {
+     "text": "(‘!Z%",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "\n\n”",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "\"U.Sst—p.m .«…“:é中\t(42$'“",
+   "words": [
+    {
+     "text": "\"U.Sst—",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "p.m",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": ".«…“:é中",
+     "start": 11,
+     "end": 18
+    },
+    {
+     "text": "(42$'“",
+     "start": 19,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "st?’AAnoé5U.Sword:",
+   "words": [
+    {
+     "text": "st?’AAnoé5U.Sword:",
+     "start": 0,
+     "end": 18
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "i.eI…?$ ,«(ZWord—'5AIU.SU.S-–word,)",
+   "words": [
+    {
+     "text": "i.eI…?$",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": ",«(ZWord—",
+     "start": 8,
+     "end": 17
+    },
+    {
+     "text": "'5AIU.SU.S-–word,)",
+     "start": 17,
+     "end": 35
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "\t-3rdi.e«word    —…e.g",
+   "words": [
+    {
+     "text": "-3rdi.e«word",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "text": "…e.g",
+     "start": 18,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "3rd)WordΣ.) .stΣ5.?aI‘»i.e”\n\nword’中»-,!% ",
+   "words": [
+    {
+     "text": "3rd)WordΣ.)",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": ".stΣ5.?aI‘»i.e”",
+     "start": 12,
+     "end": 27
+    },
+    {
+     "text": "word’中»-,!%",
+     "start": 29,
+     "end": 40
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ":5.a  …no",
+   "words": [
+    {
+     "text": ":5.a",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "…no",
+     "start": 6,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Ip.mMr [&$dr)U.S–",
+   "words": [
+    {
+     "text": "Ip.mMr",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "[&$dr)U.S–",
+     "start": 7,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "—No\nZ &! U.S[,:(No!",
+   "words": [
+    {
+     "text": "No",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "text": "Z",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "text": "U.S[,:(No!",
+     "start": 9,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "5\n b \n\n\t\"Z\n\n中bi.enono.-  ]Σno",
+   "words": [
+    {
+     "text": "5",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "b",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "text": "\"Z",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "text": "中bi.enono.-",
+     "start": 12,
+     "end": 23
+    },
+    {
+     "text": "]Σno",
+     "start": 25,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "ß",
+   "words": [
+    {
+     "text": "ß",
+     "start": 0,
+     "end": 1
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " U.Sé(.\"3rd$ b😀wordWordU.S…",
+   "words": [
+    {
+     "text": "U.Sé(.\"3rd$",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "text": "b😀wordWordU.S…",
+     "start": 13,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "I,\n\n\t«&&U.S[$no",
+   "words": [
+    {
+     "text": "I,",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "«&&U.S[$no",
+     "start": 5,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\n\néZ\n MrZ e.g$drb42 \"…I…",
+   "words": [
+    {
+     "text": "éZ",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "text": "MrZ",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "e.g$drb42",
+     "start": 10,
+     "end": 19
+    },
+    {
+     "text": "\"…I…",
+     "start": 20,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " …3rdI3rdU.S.I—.dr'i.e中,(",
+   "words": [
+    {
+     "text": "…3rdI3rdU.S.I—",
+     "start": 1,
+     "end": 15
+    },
+    {
+     "text": ".dr'i.e中,(",
+     "start": 15,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "Σ!%,. »“'.p.m—»“",
+   "words": [
+    {
+     "text": "Σ!%,.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "»“'.p.m—",
+     "start": 6,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "WordAé[5“'Mr",
+   "words": [
+    {
+     "text": "WordAé[5“'Mr",
+     "start": 0,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " Mr$‘“,”‘‘中3rd…—",
+   "words": [
+    {
+     "text": "Mr$‘“,”‘‘中3rd…—",
+     "start": 1,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".' «'ZU.S)42Σ ’é!”.Z[word]dr!b\t42$\"",
+   "words": [
+    {
+     "text": "«'ZU.S)42Σ",
+     "start": 3,
+     "end": 13
+    },
+    {
+     "text": "’é!”.Z[word]dr!b",
+     "start": 14,
+     "end": 30
+    },
+    {
+     "text": "42$\"",
+     "start": 31,
+     "end": 35
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "»,-\t  'I\"$st\t]%» -e.g!;中 dr42…«—NoWord",
+   "words": [
+    {
+     "text": "'I\"$st",
+     "start": 6,
+     "end": 12
+    },
+    {
+     "text": "-e.g!;中",
+     "start": 17,
+     "end": 24
+    },
+    {
+     "text": "dr42…«—",
+     "start": 25,
+     "end": 32
+    },
+    {
+     "text": "NoWord",
+     "start": 32,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "5I'–drst&? I—?[U.S«'&\n%no:",
+   "words": [
+    {
+     "text": "5I'–drst&?",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "I—",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "text": "?[U.S«'&",
+     "start": 13,
+     "end": 21
+    },
+    {
+     "text": "%no:",
+     "start": 22,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "’$U.Sb']中…\tno. ;!\n\nI  ",
+   "words": [
+    {
+     "text": "’$U.Sb']中…",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "no.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "text": "I",
+     "start": 19,
+     "end": 20
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "«”‘—?st",
+   "words": [
+    {
+     "text": "?st",
+     "start": 4,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".i.e",
+   "words": [
+    {
+     "text": ".i.e",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "'AIword",
+   "words": [
+    {
+     "text": "'AIword",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "dr.;$\n\n] [“3rdi.e42Z Iword?i.ep.m.  st“",
+   "words": [
+    {
+     "text": "dr.;$",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "[“3rdi.e42Z",
+     "start": 9,
+     "end": 20
+    },
+    {
+     "text": "Iword?i.ep.m.",
+     "start": 21,
+     "end": 34
+    },
+    {
+     "text": "st“",
+     "start": 36,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": ")  42\"5\n-$!42— 5—  \n:",
+   "words": [
+    {
+     "text": "42\"5",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "text": "-$!42—",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "5—",
+     "start": 15,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "”?U.SNo”%i.e)b …. i.eZ\"No(adr«I\np.mI!\"",
+   "words": [
+    {
+     "text": "”?U.SNo”%i.e)b",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "i.eZ\"No(adr«I",
+     "start": 18,
+     "end": 31
+    },
+    {
+     "text": "p.mI!\"",
+     "start": 32,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr’3rd:’a–(",
+   "words": [
+    {
+     "text": "Mr’3rd:’a–(",
+     "start": 0,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Ii.eß\"no\n\n? ae.g(\"No-a .-ß;»«p.m'.‘«.",
+   "words": [
+    {
+     "text": "Ii.eß\"no",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "ae.g(\"No-a",
+     "start": 12,
+     "end": 22
+    },
+    {
+     "text": ".-ß;»«p.m'.‘«.",
+     "start": 23,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "No—",
+   "words": [
+    {
+     "text": "No—",
+     "start": 0,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "“",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "&)a[’)MrwordΣZ.Mr$  \nß‘!",
+   "words": [
+    {
+     "text": "&)a[’)MrwordΣZ.Mr$",
+     "start": 0,
+     "end": 18
+    },
+    {
+     "text": "ß‘!",
+     "start": 21,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "p.ma ,»No“Z–Word ",
+   "words": [
+    {
+     "text": "p.ma",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": ",»No“Z–Word",
+     "start": 5,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "”ée.g42–“)\tΣ",
+   "words": [
+    {
+     "text": "”ée.g42–“)",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "Σ",
+     "start": 11,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "AWord!é…dr😀, Σ",
+   "words": [
+    {
+     "text": "AWord!é…dr😀,",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "Σ",
+     "start": 14,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "'Σ",
+   "words": [
+    {
+     "text": "'Σ",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ANoA,MrI word\tNoΣU.S”Word'word……—3rd»Word  Mri.e.\"i.e",
+   "words": [
+    {
+     "text": "ANoA,MrI",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "word",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "text": "NoΣU.S”Word'word……—",
+     "start": 14,
+     "end": 33
+    },
+    {
+     "text": "3rd»Word",
+     "start": 33,
+     "end": 41
+    },
+    {
+     "text": "Mri.e.\"i.e",
+     "start": 43,
+     "end": 53
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "中&Word&e.gI]Σ'no«st",
+   "words": [
+    {
+     "text": "中&Word&e.gI]Σ'no«st",
+     "start": 0,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "WordΣ»)–\tb.'5».I",
+   "words": [
+    {
+     "text": "WordΣ»)–",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "b.'5».I",
+     "start": 9,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "aNo",
+   "words": [
+    {
+     "text": "aNo",
+     "start": 0,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "42!\"&”…dr»no‘e.gwordßst5b’.WordMr;3rd 3rd",
+   "words": [
+    {
+     "text": "42!\"&”…dr»no‘e.gwordßst5b’.WordMr;3rd",
+     "start": 0,
+     "end": 37
+    },
+    {
+     "text": "3rd",
+     "start": 38,
+     "end": 41
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "   中$]",
+   "words": [
+    {
+     "text": "中$]",
+     "start": 3,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "😀b\"ß—. Word!No \t[ -é",
+   "words": [
+    {
+     "text": "😀b\"ß—",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "Word!No",
+     "start": 8,
+     "end": 15
+    },
+    {
+     "text": "-é",
+     "start": 19,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".…st  ]]—\n\nZe.g      42–  ,‘.$«b?…[-]«",
+   "words": [
+    {
+     "text": ".…st",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "Ze.g",
+     "start": 11,
+     "end": 15
+    },
+    {
+     "text": "42–",
+     "start": 21,
+     "end": 24
+    },
+    {
+     "text": ",‘.$«b?…[-]«",
+     "start": 26,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "‘",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ". » I",
+   "words": [
+    {
+     "text": "I",
+     "start": 4,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "!WordΣi.e5%p.m(Ib b;&;A“",
+   "words": [
+    {
+     "text": "!WordΣi.e5%p.m(Ib",
+     "start": 0,
+     "end": 17
+    },
+    {
+     "text": "b;&;A“",
+     "start": 18,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "))A)&\".‘b\nnoZ— ;U.S",
+   "words": [
+    {
+     "text": "))A)&\".‘b",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "noZ—",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "text": ";U.S",
+     "start": 15,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "?(!–",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "Σ\n‘noΣ…a.p.m .dra",
+   "words": [
+    {
+     "text": "Σ",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "‘noΣ…a.p.m",
+     "start": 2,
+     "end": 12
+    },
+    {
+     "text": ".dra",
+     "start": 13,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "(WordMrdr\n\n.– ß no:p.m:3rd:“ß42[A!",
+   "words": [
+    {
+     "text": "(WordMrdr",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "ß",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "text": "no:p.m:3rd:“ß42[A!",
+     "start": 16,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "“Word‘-ß 😀ß\n\n!(Σ",
+   "words": [
+    {
+     "text": "“Word‘-ß",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "😀ß",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "!(Σ",
+     "start": 14,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "ß—  ",
+   "words": [
+    {
+     "text": "ß—",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "drß3rdb…A» :",
+   "words": [
+    {
+     "text": "drß3rdb…A»",
+     "start": 0,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "3rd'!Mr[« U.S(5..é-\" !é».«  ",
+   "words": [
+    {
+     "text": "3rd'!Mr[«",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "U.S(5..é-\"",
+     "start": 10,
+     "end": 20
+    },
+    {
+     "text": "!é».«",
+     "start": 21,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "«U.Si.ep.m… U.SMr,«-”.…;\nWord  ’‘",
+   "words": [
+    {
+     "text": "«U.Si.ep.m…",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "U.SMr,«-”.…;",
+     "start": 12,
+     "end": 24
+    },
+    {
+     "text": "Word",
+     "start": 25,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "b中\".Mr» ",
+   "words": [
+    {
+     "text": "b中\".Mr»",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "«5I!Mr…wordp.m)«‘ ['noU.Sa",
+   "words": [
+    {
+     "text": "«5I!Mr…wordp.m)«‘",
+     "start": 0,
+     "end": 17
+    },
+    {
+     "text": "['noU.Sa",
+     "start": 18,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": " ].! ('e.g»—dr.中Word!Z\t.'%5中[word-ße.gMr.st",
+   "words": [
+    {
+     "text": "('e.g»—",
+     "start": 5,
+     "end": 12
+    },
+    {
+     "text": "dr.中Word!Z",
+     "start": 12,
+     "end": 22
+    },
+    {
+     "text": ".'%5中[word-ße.gMr.st",
+     "start": 23,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "A😀\n\n'No—(&]”Mr?—‘",
+   "words": [
+    {
+     "text": "A😀",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "'No—",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "text": "(&]”Mr?—",
+     "start": 9,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "ép.mß&&word",
+   "words": [
+    {
+     "text": "ép.mß&&word",
+     "start": 0,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "worddr$ 中”‘nodr».e.g»",
+   "words": [
+    {
+     "text": "worddr$",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "中”‘nodr».e.g»",
+     "start": 8,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\nword«?Mr!““U.S\n &\"I—\n\n  ",
+   "words": [
+    {
+     "text": "word«?Mr!““U.S",
+     "start": 1,
+     "end": 15
+    },
+    {
+     "text": "&\"I—",
+     "start": 17,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "$%Word\n\ne.g'.—   [e.g»nost,WordNo»",
+   "words": [
+    {
+     "text": "$%Word",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "e.g'.—",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "[e.g»nost,WordNo»",
+     "start": 17,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "$'worde.géI%中«,Σ.U.Sbp.m4242‘st ”)😀.",
+   "words": [
+    {
+     "text": "$'worde.géI%中«,Σ.U.Sbp.m4242‘st",
+     "start": 0,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ßa",
+   "words": [
+    {
+     "text": "ßa",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "I» Σp.mA(   3rd",
+   "words": [
+    {
+     "text": "I»",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "Σp.mA(",
+     "start": 3,
+     "end": 9
+    },
+    {
+     "text": "3rd",
+     "start": 12,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Iabé%»aWordMr中",
+   "words": [
+    {
+     "text": "Iabé%»aWordMr中",
+     "start": 0,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".中?é",
+   "words": [
+    {
+     "text": ".中?é",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " ’».Mr😀i.e»&)%MrNoMr&",
+   "words": [
+    {
+     "text": "’».Mr😀i.e»&)%MrNoMr&",
+     "start": 1,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "&I]…‘dr–-—! Σ&ZU.S“",
+   "words": [
+    {
+     "text": "&I]…‘dr–-—",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "Σ&ZU.S“",
+     "start": 12,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ":dr&dr’ßZ»a\"\t&Z %–e.g“?中5 ».",
+   "words": [
+    {
+     "text": ":dr&dr’ßZ»a\"",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "&Z",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "text": "%–e.g“?中5",
+     "start": 16,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "wordi.e)?ß$ é:.$.;»i.e\n&‘–st\tU.S?](«",
+   "words": [
+    {
+     "text": "wordi.e)?ß$",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "é:.$.;»i.e",
+     "start": 12,
+     "end": 22
+    },
+    {
+     "text": "&‘–st",
+     "start": 23,
+     "end": 28
+    },
+    {
+     "text": "U.S?](«",
+     "start": 29,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "A\"No«a中.e.g 'AwordWord,.a$”'5—!–",
+   "words": [
+    {
+     "text": "A\"No«a中.e.g",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "'AwordWord,.a$”'5—",
+     "start": 12,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "e.g”',Mr.['…i.e(]….\n\ni.e–  ]'3rdno中dr)a;.?",
+   "words": [
+    {
+     "text": "e.g”',Mr.['…i.e(]….",
+     "start": 0,
+     "end": 19
+    },
+    {
+     "text": "i.e–",
+     "start": 21,
+     "end": 25
+    },
+    {
+     "text": "]'3rdno中dr)a;.?",
+     "start": 27,
+     "end": 42
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "!?sti.e\n",
+   "words": [
+    {
+     "text": "!?sti.e",
+     "start": 0,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".p.m  «IWordΣß \n”ap.mΣ”—3rda-U.S\n\n'Mr",
+   "words": [
+    {
+     "text": ".p.m",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "«IWordΣß",
+     "start": 6,
+     "end": 14
+    },
+    {
+     "text": "”ap.mΣ”—",
+     "start": 16,
+     "end": 24
+    },
+    {
+     "text": "3rda-U.S",
+     "start": 24,
+     "end": 32
+    },
+    {
+     "text": "'Mr",
+     "start": 34,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "5stbMrMr”p.mA\n\nI”é’ :’.“(\t —“é\tU.S",
+   "words": [
+    {
+     "text": "5stbMrMr”p.mA",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "I”é’",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "text": "“é",
+     "start": 28,
+     "end": 30
+    },
+    {
+     "text": "U.S",
+     "start": 31,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "I-:Σ.nost”\t.&i.e\"]😀$ \n\n’Word中’‘(» e.g42—b",
+   "words": [
+    {
+     "text": "I-:Σ.nost”",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": ".&i.e\"]😀$",
+     "start": 11,
+     "end": 21
+    },
+    {
+     "text": "’Word中’‘(»",
+     "start": 24,
+     "end": 34
+    },
+    {
+     "text": "e.g42—",
+     "start": 35,
+     "end": 41
+    },
+    {
+     "text": "b",
+     "start": 41,
+     "end": 42
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "Σ;",
+   "words": [
+    {
+     "text": "Σ;",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "! 42(&\nst( i.e »Z",
+   "words": [
+    {
+     "text": "42(&",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "text": "st(",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": "i.e",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "text": "»Z",
+     "start": 15,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "  ‘ 5 Σ,…Ze.gi.e",
+   "words": [
+    {
+     "text": "5",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "text": "Σ,…Ze.gi.e",
+     "start": 6,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".\t“,$»«adr‘b",
+   "words": [
+    {
+     "text": "“,$»«adr‘b",
+     "start": 2,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "中\nb«)中ZNono\tß)';,—”“ Mr😀",
+   "words": [
+    {
+     "text": "中",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "b«)中ZNono",
+     "start": 2,
+     "end": 11
+    },
+    {
+     "text": "ß)';,—",
+     "start": 12,
+     "end": 18
+    },
+    {
+     "text": "Mr😀",
+     "start": 21,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "”U.S%dr中",
+   "words": [
+    {
+     "text": "”U.S%dr中",
+     "start": 0,
+     "end": 8
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "‘&?..«Mr",
+   "words": [
+    {
+     "text": "‘&?..«Mr",
+     "start": 0,
+     "end": 8
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—.“ ;中!3rd”; stU.SU.S3rd Word",
+   "words": [
+    {
+     "text": ";中!3rd”;",
+     "start": 4,
+     "end": 12
+    },
+    {
+     "text": "stU.SU.S3rd",
+     "start": 13,
+     "end": 24
+    },
+    {
+     "text": "Word",
+     "start": 25,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "U.SWordß»i.e3rd—A….\t3rd'a]",
+   "words": [
+    {
+     "text": "U.SWordß»i.e3rd—",
+     "start": 0,
+     "end": 16
+    },
+    {
+     "text": "A….",
+     "start": 16,
+     "end": 19
+    },
+    {
+     "text": "3rd'a]",
+     "start": 20,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ":«$e.gNost",
+   "words": [
+    {
+     "text": ":«$e.gNost",
+     "start": 0,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".”5»\"'Σ‘Nop.m».‘",
+   "words": [
+    {
+     "text": ".”5»\"'Σ‘Nop.m».‘",
+     "start": 0,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "dri.e)U.S…U.S",
+   "words": [
+    {
+     "text": "dri.e)U.S…U.S",
+     "start": 0,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".$–",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".No& - ’»p.m $ word»]  [«U.S\n,é)3rde.gwordßZ",
+   "words": [
+    {
+     "text": ".No&",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "’»p.m",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "text": "word»]",
+     "start": 15,
+     "end": 21
+    },
+    {
+     "text": "[«U.S",
+     "start": 23,
+     "end": 28
+    },
+    {
+     "text": ",é)3rde.gwordßZ",
+     "start": 29,
+     "end": 44
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "\n–e.g'Word!—%ß3rd\t Zst\"»  ?»st….;.NoΣ”!:",
+   "words": [
+    {
+     "text": "–e.g'Word!—",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "text": "%ß3rd",
+     "start": 12,
+     "end": 17
+    },
+    {
+     "text": "Zst\"»",
+     "start": 19,
+     "end": 24
+    },
+    {
+     "text": "?»st….;.NoΣ”!:",
+     "start": 26,
+     "end": 40
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "text": ")noNo😀\n\n\n[中stword(😀ΣU.S Z\tU.S\tno”dr.:'&Z,No?",
+   "words": [
+    {
+     "text": ")noNo😀",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "[中stword(😀ΣU.S",
+     "start": 10,
+     "end": 25
+    },
+    {
+     "text": "Z",
+     "start": 26,
+     "end": 27
+    },
+    {
+     "text": "U.S",
+     "start": 28,
+     "end": 31
+    },
+    {
+     "text": "no”dr.:'&Z,No?",
+     "start": 32,
+     "end": 46
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "Z3rd“$”'No no…?42“» nop.m.e.g 中",
+   "words": [
+    {
+     "text": "Z3rd“$”'No",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "no…?42“»",
+     "start": 11,
+     "end": 19
+    },
+    {
+     "text": "nop.m.e.g",
+     "start": 20,
+     "end": 29
+    },
+    {
+     "text": "中",
+     "start": 30,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "—!i.e  😀b  wordaΣ",
+   "words": [
+    {
+     "text": "!i.e",
+     "start": 1,
+     "end": 5
+    },
+    {
+     "text": "😀b",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": "wordaΣ",
+     "start": 12,
+     "end": 18
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr.  «wordA ß",
+   "words": [
+    {
+     "text": "Mr.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "«wordA",
+     "start": 5,
+     "end": 11
+    },
+    {
+     "text": "ß",
+     "start": 12,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".Mr»e.gU.S3rdNoWordWord .\"%.awordWord.'….&i.edr]-no42.»",
+   "words": [
+    {
+     "text": ".Mr»e.gU.S3rdNoWordWord",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "text": ".\"%.awordWord.'….&i.edr]-no42.»",
+     "start": 24,
+     "end": 55
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ",»5中Wordp.m?(A ’» ?'bß%",
+   "words": [
+    {
+     "text": ",»5中Wordp.m?(A",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "?'bß%",
+     "start": 18,
+     "end": 23
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "i.ei.e]A5\n- I)bp.mΣ\n\n'I‘i.e $– Word“",
+   "words": [
+    {
+     "text": "i.ei.e]A5",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "I)bp.mΣ",
+     "start": 12,
+     "end": 19
+    },
+    {
+     "text": "'I‘i.e",
+     "start": 21,
+     "end": 27
+    },
+    {
+     "text": "Word“",
+     "start": 31,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "‘«(:,é\n»..A.é;i.e»word[…$😀no\t3rd”bst",
+   "words": [
+    {
+     "text": "‘«(:,é",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "»..A.é;i.e»word[…$😀no",
+     "start": 7,
+     "end": 29
+    },
+    {
+     "text": "3rd”bst",
+     "start": 30,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "'[ noI(:(42\n\" –\t(st",
+   "words": [
+    {
+     "text": "noI(:(42",
+     "start": 3,
+     "end": 11
+    },
+    {
+     "text": "(st",
+     "start": 16,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "!IMr.stI:  ($]ß ",
+   "words": [
+    {
+     "text": "!IMr.stI:",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "($]ß",
+     "start": 11,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "bß —",
+   "words": [
+    {
+     "text": "bß",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "–42. e.g中😀 [ß%3rd;Ap.m.5\"«.no",
+   "words": [
+    {
+     "text": "–42.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "e.g中😀",
+     "start": 5,
+     "end": 11
+    },
+    {
+     "text": "[ß%3rd;Ap.m.5\"«.no",
+     "start": 12,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "\t“:é--%",
+   "words": [
+    {
+     "text": "“:é--%",
+     "start": 1,
+     "end": 7
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "ß'\n\nß.”NoMr?",
+   "words": [
+    {
+     "text": "ß'",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "ß.”NoMr?",
+     "start": 4,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "st?…Zwordé.dr  :e.g»…No3rd)U.S[.I\n3rd:No,ße.g中?",
+   "words": [
+    {
+     "text": "st?…Zwordé.dr",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": ":e.g»…No3rd)U.S[.I",
+     "start": 15,
+     "end": 33
+    },
+    {
+     "text": "3rd:No,ße.g中?",
+     "start": 34,
+     "end": 47
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": " ’!dr-\n\n’",
+   "words": [
+    {
+     "text": "’!dr-",
+     "start": 1,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "«– $[ ….42\n—ΣΣZe.gno'! no”Word–",
+   "words": [
+    {
+     "text": "….42",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "text": "ΣΣZe.gno'!",
+     "start": 12,
+     "end": 22
+    },
+    {
+     "text": "no”Word–",
+     "start": 23,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "st& ’$",
+   "words": [
+    {
+     "text": "st&",
+     "start": 0,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "($noΣU.S[ ,Σ»word",
+   "words": [
+    {
+     "text": "($noΣU.S[",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": ",Σ»word",
+     "start": 10,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "中i.eNo\n'no\n\nI-——:wordp.mU.SnoMrst\".e.g42e.g",
+   "words": [
+    {
+     "text": "中i.eNo",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "'no",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "text": "I-——",
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": ":wordp.mU.SnoMrst\".e.g42e.g",
+     "start": 16,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "’no“",
+   "words": [
+    {
+     "text": "’no“",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Mr— —i.edr word,p.mU.Si.e  .: »é'é \tMr’a",
+   "words": [
+    {
+     "text": "Mr—",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "i.edr",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "text": "word,p.mU.Si.e",
+     "start": 11,
+     "end": 25
+    },
+    {
+     "text": "»é'é",
+     "start": 30,
+     "end": 34
+    },
+    {
+     "text": "Mr’a",
+     "start": 36,
+     "end": 40
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "'éno  .Mr;p.m« «)? ZU.Snop.m-!42",
+   "words": [
+    {
+     "text": "'éno",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": ".Mr;p.m«",
+     "start": 6,
+     "end": 14
+    },
+    {
+     "text": "ZU.Snop.m-!42",
+     "start": 19,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "«$“ (word –No;anoIZ.Σ‘] U.S;]\n ",
+   "words": [
+    {
+     "text": "(word",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "text": "–No;anoIZ.Σ‘]",
+     "start": 10,
+     "end": 23
+    },
+    {
+     "text": "U.S;]",
+     "start": 24,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ";“st: I\t'$,?ste.g :Mr ”U.S.-a.é42😀Mr‘",
+   "words": [
+    {
+     "text": ";“st:",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "I",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "text": "'$,?ste.g",
+     "start": 8,
+     "end": 17
+    },
+    {
+     "text": ":Mr",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "text": "”U.S.-a.é42😀Mr‘",
+     "start": 22,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": ")'«—«b  ]\"no]– ?",
+   "words": [
+    {
+     "text": "«b",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "text": "]\"no]–",
+     "start": 8,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "'Word… \n ß”[$MrßaIstI.,éWord[\n\n",
+   "words": [
+    {
+     "text": "'Word…",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "ß”[$MrßaIstI.,éWord[",
+     "start": 9,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "—:&\n.word中…  no!—aU.S:ß\"“e.gΣ p.m",
+   "words": [
+    {
+     "text": ".word中…",
+     "start": 4,
+     "end": 11
+    },
+    {
+     "text": "no!—",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "text": "aU.S:ß\"“e.gΣ",
+     "start": 17,
+     "end": 29
+    },
+    {
+     "text": "p.m",
+     "start": 30,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "3rd: – U.SI]!b«[i.eé…e.g",
+   "words": [
+    {
+     "text": "3rd:",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "U.SI]!b«[i.eé…e.g",
+     "start": 7,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "e.g 3rd(😀 ”A?&–—. !.««…»éNo  . A\n",
+   "words": [
+    {
+     "text": "e.g",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "3rd(😀",
+     "start": 4,
+     "end": 10
+    },
+    {
+     "text": "”A?&–—",
+     "start": 11,
+     "end": 17
+    },
+    {
+     "text": "!.««…»éNo",
+     "start": 19,
+     "end": 28
+    },
+    {
+     "text": "A",
+     "start": 32,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "😀.]bp.mé'42A—&).[—,😀é$",
+   "words": [
+    {
+     "text": "😀.]bp.mé'42A—",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": ",😀é$",
+     "start": 19,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "drß  %(NoU.S,  Anob  中—!  Mr",
+   "words": [
+    {
+     "text": "drß",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "%(NoU.S,",
+     "start": 5,
+     "end": 13
+    },
+    {
+     "text": "Anob",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "text": "中—",
+     "start": 21,
+     "end": 23
+    },
+    {
+     "text": "Mr",
+     "start": 26,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "\n\n[—Awordé",
+   "words": [
+    {
+     "text": "Awordé",
+     "start": 4,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "é «»,😀é.-A ß   42“—A\n",
+   "words": [
+    {
+     "text": "é",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "«»,😀é.-A",
+     "start": 2,
+     "end": 11
+    },
+    {
+     "text": "ß",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "text": "42“—",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "text": "A",
+     "start": 20,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "é$\t'\" “\n.  e.g?'[3rd b.WordU.S中.I«&st",
+   "words": [
+    {
+     "text": "é$",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "e.g?'[3rd",
+     "start": 11,
+     "end": 20
+    },
+    {
+     "text": "b.WordU.S中.I«&st",
+     "start": 21,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Zß  …3rdno]-3rd",
+   "words": [
+    {
+     "text": "Zß",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "…3rdno]-3rd",
+     "start": 4,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "word%42\n\nNo—No!) A]",
+   "words": [
+    {
+     "text": "word%42",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "No—",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "No!)",
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": "A]",
+     "start": 17,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "\t——Inono&  %",
+   "words": [
+    {
+     "text": "Inono&",
+     "start": 3,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "a’no«Σ «ßU.S:».",
+   "words": [
+    {
+     "text": "a’no«Σ",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "«ßU.S:».",
+     "start": 7,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "ANo’\n\n!3rd ",
+   "words": [
+    {
+     "text": "ANo’",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "!3rd",
+     "start": 6,
+     "end": 10
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "-p.m5é \t;5 ,&A(b-42noΣ\n\n\ne.g–“ ",
+   "words": [
+    {
+     "text": "-p.m5é",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": ";5",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "text": ",&A(b-42noΣ",
+     "start": 11,
+     "end": 22
+    },
+    {
+     "text": "e.g–“",
+     "start": 25,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "A[‘\n\n’Mr»ßΣ….»U.S😀Z»42)!Σ’bé]» 3rd;No’",
+   "words": [
+    {
+     "text": "A[‘",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "’Mr»ßΣ….»U.S😀Z»42)!Σ’bé]»",
+     "start": 5,
+     "end": 31
+    },
+    {
+     "text": "3rd;No’",
+     "start": 32,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "ß'noi.e]  No (.IA …e.g.&Z;(a",
+   "words": [
+    {
+     "text": "ß'noi.e]",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "No",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "text": "(.IA",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "text": "…e.g.&Z;(a",
+     "start": 18,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "U.S.\t\n\nΣIa$ \tMr' dr",
+   "words": [
+    {
+     "text": "U.S.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "ΣIa$",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "Mr'",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "text": "dr",
+     "start": 17,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "WordΣ  st-A»\n %!b\n\n ",
+   "words": [
+    {
+     "text": "WordΣ",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "st-A»",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "text": "%!b",
+     "start": 14,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "'…-— ",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".“Σ",
+   "words": [
+    {
+     "text": ".“Σ",
+     "start": 0,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ")a?.(i.ea”,42 &$!!\t  %&‘",
+   "words": [
+    {
+     "text": ")a?.(i.ea”,42",
+     "start": 0,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "%:: No)MrA\nΣZ Z\n\ni.e’-,U.S »%\n;",
+   "words": [
+    {
+     "text": "No)MrA",
+     "start": 4,
+     "end": 10
+    },
+    {
+     "text": "ΣZ",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "text": "Z",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "text": "i.e’-,U.S",
+     "start": 17,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "(-I[Z5p.m,\n\n  i.e42 A\"&e.gp.mZe.g.)ß中]",
+   "words": [
+    {
+     "text": "(-I[Z5p.m,",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "i.e42",
+     "start": 14,
+     "end": 19
+    },
+    {
+     "text": "A\"&e.gp.mZe.g.)ß中]",
+     "start": 20,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "'.I…",
+   "words": [
+    {
+     "text": "'.I…",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Σ,—[i.e 5\n\n'&😀,p.m.(",
+   "words": [
+    {
+     "text": "Σ,—",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "[i.e",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "text": "5",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "text": "'&😀,p.m.(",
+     "start": 11,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "…Word»Z\t[word.i.e«:",
+   "words": [
+    {
+     "text": "…Word»Z",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "[word.i.e«:",
+     "start": 8,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "ANo%bno—“$.3rdΣst“\"’\n\n U.S[ — … a5",
+   "words": [
+    {
+     "text": "ANo%bno—",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "“$.3rdΣst“\"’",
+     "start": 8,
+     "end": 20
+    },
+    {
+     "text": "U.S[",
+     "start": 23,
+     "end": 27
+    },
+    {
+     "text": "a5",
+     "start": 32,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "%“'p.mnost“;»\n .’.…Word.😀st$\n\n",
+   "words": [
+    {
+     "text": "%“'p.mnost“;»",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": ".’.…Word.😀st$",
+     "start": 15,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "-",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "noMr),Z%😀.’;drWord‘no st  –’\n",
+   "words": [
+    {
+     "text": "noMr),Z%😀.’;drWord‘no",
+     "start": 0,
+     "end": 22
+    },
+    {
+     "text": "st",
+     "start": 23,
+     "end": 25
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "😀Zß‘&p.m",
+   "words": [
+    {
+     "text": "😀Zß‘&p.m",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "’—–WordZ–\n‘a[42e.g——é —$ .,",
+   "words": [
+    {
+     "text": "–WordZ–",
+     "start": 2,
+     "end": 9
+    },
+    {
+     "text": "‘a[42e.g——",
+     "start": 10,
+     "end": 20
+    },
+    {
+     "text": "é",
+     "start": 20,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "中noe.gIAaΣ,😀\n;\t:$— e.g—\n\n;;Za[e.g’\ne.g ",
+   "words": [
+    {
+     "text": "中noe.gIAaΣ,😀",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "e.g—",
+     "start": 20,
+     "end": 24
+    },
+    {
+     "text": ";;Za[e.g’",
+     "start": 26,
+     "end": 35
+    },
+    {
+     "text": "e.g",
+     "start": 36,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " \"é]e.g.»$I»\t[;! —.",
+   "words": [
+    {
+     "text": "\"é]e.g.»$I»",
+     "start": 1,
+     "end": 12
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Σ$.:中",
+   "words": [
+    {
+     "text": "Σ$.:中",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "a:Mrst .  ,5I.—No$-p.m\n😀 i.e\n\nU.S no",
+   "words": [
+    {
+     "text": "a:Mrst",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": ",5I.—",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "text": "No$-p.m",
+     "start": 15,
+     "end": 22
+    },
+    {
+     "text": "i.e",
+     "start": 26,
+     "end": 29
+    },
+    {
+     "text": "U.S",
+     "start": 31,
+     "end": 34
+    },
+    {
+     "text": "no",
+     "start": 35,
+     "end": 37
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "…%stp.m[,\n\n[, ,\n,»\t",
+   "words": [
+    {
+     "text": "…%stp.m[,",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "i.e \n]\n\ne.g.%e.g$&:nop.m,$aU.S…word\t  3rd中st42:",
+   "words": [
+    {
+     "text": "i.e",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "e.g.%e.g$&:nop.m,$aU.S…word",
+     "start": 8,
+     "end": 35
+    },
+    {
+     "text": "3rd中st42:",
+     "start": 38,
+     "end": 47
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr’%Mr–…ß  ΣU.S😀b  .: word.b[$5!“",
+   "words": [
+    {
+     "text": "Mr’%Mr–…ß",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "ΣU.S😀b",
+     "start": 11,
+     "end": 18
+    },
+    {
+     "text": "word.b[$5!“",
+     "start": 23,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "é3rd ’Z%';p.m' ’—.Z$'Σ.-中’ . ”no",
+   "words": [
+    {
+     "text": "é3rd",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "’Z%';p.m'",
+     "start": 5,
+     "end": 14
+    },
+    {
+     "text": ".Z$'Σ.-中’",
+     "start": 17,
+     "end": 26
+    },
+    {
+     "text": "”no",
+     "start": 29,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "text": ")3rd»ß3rd",
+   "words": [
+    {
+     "text": ")3rd»ß3rd",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "\t dr:. AIi.e\t \n\ni.e… ;be.g—;«»,Wordße.gA.)A",
+   "words": [
+    {
+     "text": "dr:.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "text": "AIi.e",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "text": "i.e…",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "text": ";be.g—",
+     "start": 21,
+     "end": 27
+    },
+    {
+     "text": ";«»,Wordße.gA.)A",
+     "start": 27,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "text": ":;中—‘",
+   "words": [
+    {
+     "text": ":;中—",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "\n\n& “.!5!\nb",
+   "words": [
+    {
+     "text": "“.!5!",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "text": "b",
+     "start": 10,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "e.g\"ée.g . .(\n ;.word\"\" .\"U.S& ,”",
+   "words": [
+    {
+     "text": "e.g\"ée.g",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": ";.word\"\"",
+     "start": 15,
+     "end": 23
+    },
+    {
+     "text": ".\"U.S&",
+     "start": 24,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".%e.g’…Σ?3rd!Σé\"”[(.a\n', I!]word–;[e.g",
+   "words": [
+    {
+     "text": ".%e.g’…Σ?3rd!Σé\"”[(.a",
+     "start": 0,
+     "end": 21
+    },
+    {
+     "text": "I!]word–;[e.g",
+     "start": 25,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": " 5Z3rd“”  %ß é…Word\n$%.\n\n中5” 3rdi.eNo”.",
+   "words": [
+    {
+     "text": "5Z3rd“”",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "text": "%ß",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "text": "é…Word",
+     "start": 13,
+     "end": 19
+    },
+    {
+     "text": "中5”",
+     "start": 25,
+     "end": 28
+    },
+    {
+     "text": "3rdi.eNo”.",
+     "start": 29,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "text": " 😀]中 5,. no😀»”?Z;\n\né Z \n\nNo“stword\n–42",
+   "words": [
+    {
+     "text": "😀]中",
+     "start": 1,
+     "end": 5
+    },
+    {
+     "text": "5,.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "no😀»”?Z;",
+     "start": 10,
+     "end": 19
+    },
+    {
+     "text": "é",
+     "start": 21,
+     "end": 22
+    },
+    {
+     "text": "Z",
+     "start": 23,
+     "end": 24
+    },
+    {
+     "text": "No“stword",
+     "start": 27,
+     "end": 36
+    },
+    {
+     "text": "–42",
+     "start": 37,
+     "end": 40
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "text": "Σ«Mr \n\n!  ,ΣI.\t‘  ",
+   "words": [
+    {
+     "text": "Σ«Mr",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": ",ΣI.",
+     "start": 10,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "U.S\n\n.st42No5Word",
+   "words": [
+    {
+     "text": "U.S",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": ".st42No5Word",
+     "start": 5,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "drU.S",
+   "words": [
+    {
+     "text": "drU.S",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "“",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "é??Mre.g—3rd–.-i.e中! b—.Mr\n\nwordA!.\tWordWordno’‘",
+   "words": [
+    {
+     "text": "é??Mre.g—",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "3rd–.-i.e中!",
+     "start": 9,
+     "end": 20
+    },
+    {
+     "text": "b—",
+     "start": 21,
+     "end": 23
+    },
+    {
+     "text": ".Mr",
+     "start": 23,
+     "end": 26
+    },
+    {
+     "text": "wordA!.",
+     "start": 28,
+     "end": 35
+    },
+    {
+     "text": "WordWordno’‘",
+     "start": 36,
+     "end": 48
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "text": ".é”“)no.IΣ–中 ]  ?-.423rda😀““",
+   "words": [
+    {
+     "text": ".é”“)no.IΣ–中",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "?-.423rda😀““",
+     "start": 16,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "$.Wordab, 😀Za“😀–p.m—&.a&$!%  [——ß…",
+   "words": [
+    {
+     "text": "$.Wordab,",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "😀Za“😀–p.m—",
+     "start": 10,
+     "end": 22
+    },
+    {
+     "text": "&.a&$!%",
+     "start": 22,
+     "end": 29
+    },
+    {
+     "text": "ß…",
+     "start": 34,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "3rdMr&drMr\" )b»U.S] «”\"U.S!  No?😀\n",
+   "words": [
+    {
+     "text": "3rdMr&drMr\"",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": ")b»U.S]",
+     "start": 12,
+     "end": 19
+    },
+    {
+     "text": "«”\"U.S!",
+     "start": 20,
+     "end": 27
+    },
+    {
+     "text": "No?😀",
+     "start": 29,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "$]–",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "%3rdp.mst&42«é-.No",
+   "words": [
+    {
+     "text": "%3rdp.mst&42«é-.No",
+     "start": 0,
+     "end": 18
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ":\tp.m'%”!—.),«\n…) ,”ßst",
+   "words": [
+    {
+     "text": "p.m'%”!—",
+     "start": 2,
+     "end": 10
+    },
+    {
+     "text": ",”ßst",
+     "start": 18,
+     "end": 23
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\tnoa[–a«–st\nIword—i.e$b&.”ß“:i.eWord ",
+   "words": [
+    {
+     "text": "noa[–a«–st",
+     "start": 1,
+     "end": 11
+    },
+    {
+     "text": "Iword—",
+     "start": 12,
+     "end": 18
+    },
+    {
+     "text": "i.e$b&.”ß“:i.eWord",
+     "start": 18,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "éΣU.SZ..[ 5—😀e.gMr.\n\n\t  ?\te.g",
+   "words": [
+    {
+     "text": "éΣU.SZ..[",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "5—",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "text": "😀e.gMr.",
+     "start": 12,
+     "end": 20
+    },
+    {
+     "text": "e.g",
+     "start": 27,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": ")Σ–aWord &-ß)][ »;»A%AbA  Zß",
+   "words": [
+    {
+     "text": ")Σ–aWord",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "&-ß)][",
+     "start": 9,
+     "end": 15
+    },
+    {
+     "text": "»;»A%AbA",
+     "start": 16,
+     "end": 24
+    },
+    {
+     "text": "Zß",
+     "start": 26,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "(.»",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "b\nß“Aword—No5 \"—.»A“-&",
+   "words": [
+    {
+     "text": "b",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "ß“Aword—",
+     "start": 2,
+     "end": 10
+    },
+    {
+     "text": "No5",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "text": ".»A“-&",
+     "start": 16,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "“\n\n”–$é;. ,&Zéno.3rd\n",
+   "words": [
+    {
+     "text": "”–$é;.",
+     "start": 3,
+     "end": 9
+    },
+    {
+     "text": ",&Zéno.3rd",
+     "start": 10,
+     "end": 20
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ")5Z»”ßword\n]No?!$ 3rdb\t,i.e]  42",
+   "words": [
+    {
+     "text": ")5Z»”ßword",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "]No?!$",
+     "start": 11,
+     "end": 17
+    },
+    {
+     "text": "3rdb",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": ",i.e]",
+     "start": 23,
+     "end": 28
+    },
+    {
+     "text": "42",
+     "start": 30,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "st$'…ZA&dr)Word -[%A&wordno%e.g”",
+   "words": [
+    {
+     "text": "st$'…ZA&dr)Word",
+     "start": 0,
+     "end": 15
+    },
+    {
+     "text": "-[%A&wordno%e.g”",
+     "start": 16,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": " 42",
+   "words": [
+    {
+     "text": "42",
+     "start": 1,
+     "end": 3
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".ß- %i.eA’ &“\"! \n\n)«ZMrΣ%— «",
+   "words": [
+    {
+     "text": ".ß-",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "%i.eA’",
+     "start": 4,
+     "end": 10
+    },
+    {
+     "text": ")«ZMrΣ%—",
+     "start": 18,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Mr\n-\n Z)a«——(\t\n Word'3rd(.,WordZ\t—[-\t—",
+   "words": [
+    {
+     "text": "Mr",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "Z)a«——",
+     "start": 6,
+     "end": 12
+    },
+    {
+     "text": "Word'3rd(.,WordZ",
+     "start": 16,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".e.g'%i.eNo  :p.m-)  noi.e%\ni.e中",
+   "words": [
+    {
+     "text": ".e.g'%i.eNo",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": ":p.m-)",
+     "start": 13,
+     "end": 19
+    },
+    {
+     "text": "noi.e%",
+     "start": 21,
+     "end": 27
+    },
+    {
+     "text": "i.e中",
+     "start": 28,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " -%»-",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": "– ]\t- e.g.&A[a’ 5,I",
+   "words": [
+    {
+     "text": "e.g.&A[a’",
+     "start": 6,
+     "end": 15
+    },
+    {
+     "text": "5,I",
+     "start": 16,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "😀word!“Mr—Mr–.…--)\t%!\t’’",
+   "words": [
+    {
+     "text": "😀word!“Mr—",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "Mr–.…--)",
+     "start": 11,
+     "end": 19
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "NoNo»Z…\n\ndr[[Word b] U.S42\n&Z ?3rd–p.m",
+   "words": [
+    {
+     "text": "NoNo»Z…",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "dr[[Word",
+     "start": 9,
+     "end": 17
+    },
+    {
+     "text": "b]",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "text": "U.S42",
+     "start": 21,
+     "end": 26
+    },
+    {
+     "text": "&Z",
+     "start": 27,
+     "end": 29
+    },
+    {
+     "text": "?3rd–p.m",
+     "start": 30,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "\"中U.S.A—..,$»%–«wordWord $42«U.S –😀!42I«",
+   "words": [
+    {
+     "text": "\"中U.S.A—",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "..,$»%–«wordWord",
+     "start": 8,
+     "end": 24
+    },
+    {
+     "text": "$42«U.S",
+     "start": 25,
+     "end": 32
+    },
+    {
+     "text": "–😀!42I«",
+     "start": 33,
+     "end": 41
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " $—stU.SMrWord!stno] %&-\n–[ word'”—…,\n5 \n",
+   "words": [
+    {
+     "text": "stU.SMrWord!stno]",
+     "start": 3,
+     "end": 20
+    },
+    {
+     "text": "word'”—",
+     "start": 28,
+     "end": 35
+    },
+    {
+     "text": "5",
+     "start": 38,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "U.S-  bst    5",
+   "words": [
+    {
+     "text": "U.S-",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "bst",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "5",
+     "start": 13,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "é.)ZwordNoA]\"b542word?–42]",
+   "words": [
+    {
+     "text": "é.)ZwordNoA]\"b542word?–42]",
+     "start": 0,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "? \n5 —Z—”dr\"Z—ai.e…«\nMrWord..U.S–”3rd)\n\nb?",
+   "words": [
+    {
+     "text": "5",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "text": "Z—",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "text": "”dr\"Z—",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "ai.e…«",
+     "start": 14,
+     "end": 20
+    },
+    {
+     "text": "MrWord..U.S–”3rd)",
+     "start": 21,
+     "end": 38
+    },
+    {
+     "text": "b?",
+     "start": 40,
+     "end": 42
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "‘!\n  U.S“中Σ",
+   "words": [
+    {
+     "text": "U.S“中Σ",
+     "start": 5,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "Word% !bst]’)i.ei.e   ,42‘é”(i.e&😀’A\n\nΣ  5",
+   "words": [
+    {
+     "text": "Word%",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "!bst]’)i.ei.e",
+     "start": 6,
+     "end": 19
+    },
+    {
+     "text": ",42‘é”(i.e&😀’A",
+     "start": 22,
+     "end": 37
+    },
+    {
+     "text": "Σ",
+     "start": 39,
+     "end": 40
+    },
+    {
+     "text": "5",
+     "start": 42,
+     "end": 43
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "[»Word:dr—&Mrno\"[\"%U.S'»«?,:, %",
+   "words": [
+    {
+     "text": "[»Word:dr—",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "&Mrno\"[\"%U.S'»«?,:,",
+     "start": 10,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\n\n \n\nU.S-;&p.me.gsté&",
+   "words": [
+    {
+     "text": "U.S-;&p.me.gsté&",
+     "start": 5,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "i.ei.eAΣ\n\t“Worde.gWord\t.no‘…stwordZI’’中",
+   "words": [
+    {
+     "text": "i.ei.eAΣ",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "“Worde.gWord",
+     "start": 10,
+     "end": 22
+    },
+    {
+     "text": ".no‘…stwordZI’’中",
+     "start": 23,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Word",
+   "words": [
+    {
+     "text": "Word",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "’«中p.m$Z?.Mr —“Σ –i.e.Σ",
+   "words": [
+    {
+     "text": "’«中p.m$Z?.Mr",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "“Σ",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "text": "–i.e.Σ",
+     "start": 17,
+     "end": 23
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".p.m",
+   "words": [
+    {
+     "text": ".p.m",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".\t]]– )5$.‘,\"e.g !",
+   "words": [
+    {
+     "text": ")5$.‘,\"e.g",
+     "start": 6,
+     "end": 16
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": " 3rd..(.«. ?p.m.]drWord [–p.me.gIé'? ”.-",
+   "words": [
+    {
+     "text": "3rd..(.«.",
+     "start": 1,
+     "end": 10
+    },
+    {
+     "text": "?p.m.]drWord",
+     "start": 11,
+     "end": 23
+    },
+    {
+     "text": "[–p.me.gIé'?",
+     "start": 24,
+     "end": 36
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "»,& U.Sdr-é“Z\")",
+   "words": [
+    {
+     "text": "U.Sdr-é“Z\")",
+     "start": 4,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ")55!]— dr\"–\ndr\n%..st—",
+   "words": [
+    {
+     "text": ")55!]—",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "dr\"–",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "dr",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "text": "%..st—",
+     "start": 15,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": " \n“'Σ-st\naé)A 42– p.m’\tZ]«wordZ…Mr",
+   "words": [
+    {
+     "text": "“'Σ-st",
+     "start": 2,
+     "end": 8
+    },
+    {
+     "text": "aé)A",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "text": "42–",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "p.m’",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": "Z]«wordZ…Mr",
+     "start": 23,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "drMr[\ndr42(Word",
+   "words": [
+    {
+     "text": "drMr[",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "dr42(Word",
+     "start": 6,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": ".    st. %No\"A\n  !",
+   "words": [
+    {
+     "text": "st.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "text": "%No\"A",
+     "start": 9,
+     "end": 14
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "A!i.e]”“I.)😀—:&I'(i.e—!",
+   "words": [
+    {
+     "text": "A!i.e]”“I.)😀—",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": ":&I'(i.e—",
+     "start": 14,
+     "end": 23
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "A %\"(\t&word3rd A »:—‘Σ! st‘Z IZ.):",
+   "words": [
+    {
+     "text": "A",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "&word3rd",
+     "start": 6,
+     "end": 14
+    },
+    {
+     "text": "A",
+     "start": 15,
+     "end": 16
+    },
+    {
+     "text": "‘Σ!",
+     "start": 20,
+     "end": 23
+    },
+    {
+     "text": "st‘Z",
+     "start": 24,
+     "end": 28
+    },
+    {
+     "text": "IZ.):",
+     "start": 29,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "text": "noée.g… '‘wordU.Sdrai.e“–5? “U.Sno]!A U.S«No‘",
+   "words": [
+    {
+     "text": "noée.g…",
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "'‘wordU.Sdrai.e“–5?",
+     "start": 8,
+     "end": 27
+    },
+    {
+     "text": "“U.Sno]!A",
+     "start": 28,
+     "end": 37
+    },
+    {
+     "text": "U.S«No‘",
+     "start": 38,
+     "end": 45
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "é",
+   "words": [
+    {
+     "text": "é",
+     "start": 0,
+     "end": 1
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "«bno;… ",
+   "words": [
+    {
+     "text": "«bno;…",
+     "start": 0,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "'",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".p.m\tI 中é-\"42;[’3rd‘$ 3rd: ’中i.eß",
+   "words": [
+    {
+     "text": ".p.m",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "I",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "text": "中é-\"42;[’3rd‘$",
+     "start": 7,
+     "end": 21
+    },
+    {
+     "text": "3rd:",
+     "start": 22,
+     "end": 26
+    },
+    {
+     "text": "’中i.eß",
+     "start": 27,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "42p.m—5a…   -42",
+   "words": [
+    {
+     "text": "42p.m—",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "5a…",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "-42",
+     "start": 12,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "bst-bNo!.a’",
+   "words": [
+    {
+     "text": "bst-bNo!.a’",
+     "start": 0,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "stA»!(–\"?p.mno ’‘\nZ,)]Word😀.\"5 ",
+   "words": [
+    {
+     "text": "stA»!(–\"?p.mno",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "Z,)]Word😀.\"5",
+     "start": 18,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "中\n\n42–Z‘]'Mrst!3rd« »!”—中]5no",
+   "words": [
+    {
+     "text": "中",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "text": "42–Z‘]'Mrst!3rd«",
+     "start": 3,
+     "end": 19
+    },
+    {
+     "text": "中]5no",
+     "start": 24,
+     "end": 29
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "Za'\twordNo.A$—ß:sté?%…—No“,  ]%. «",
+   "words": [
+    {
+     "text": "Za'",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "wordNo.A$—",
+     "start": 4,
+     "end": 14
+    },
+    {
+     "text": "ß:sté?%…—",
+     "start": 14,
+     "end": 23
+    },
+    {
+     "text": "No“,",
+     "start": 23,
+     "end": 27
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "\n\nZ:»“-“[ANoU.S»:\n ",
+   "words": [
+    {
+     "text": "Z:»“-“[ANoU.S»:",
+     "start": 2,
+     "end": 17
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "noMr.……aWordZ—]:MrIword\nZ[$IU.S $–‘ 5.",
+   "words": [
+    {
+     "text": "noMr.……aWordZ—",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "]:MrIword",
+     "start": 14,
+     "end": 23
+    },
+    {
+     "text": "Z[$IU.S",
+     "start": 24,
+     "end": 31
+    },
+    {
+     "text": "5.",
+     "start": 36,
+     "end": 38
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "ßi.e i.e!😀\t!",
+   "words": [
+    {
+     "text": "ßi.e",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "i.e!😀",
+     "start": 5,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "?3rd;!noi.e)]. 😀\tédr5\n\n ’st;«",
+   "words": [
+    {
+     "text": "?3rd;!noi.e)].",
+     "start": 0,
+     "end": 14
+    },
+    {
+     "text": "édr5",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": "’st;«",
+     "start": 25,
+     "end": 30
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "?&’e.g–, \nb’’  .b…-Word?word;—” ano ",
+   "words": [
+    {
+     "text": "?&’e.g–,",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "b’’",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "text": ".b…-Word?word;—",
+     "start": 15,
+     "end": 30
+    },
+    {
+     "text": "ano",
+     "start": 32,
+     "end": 35
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "\"中42?(42)\t\n\n. ),\nWord😀ZU.S3rd42’",
+   "words": [
+    {
+     "text": "\"中42?(42)",
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "Word😀ZU.S3rd42’",
+     "start": 17,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "$—'a‘&%—Σa“[——[\n\nZ?%noNo%-'(i.e(:…",
+   "words": [
+    {
+     "text": "'a‘&%—",
+     "start": 2,
+     "end": 8
+    },
+    {
+     "text": "Σa“[——",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "text": "Z?%noNo%-'(i.e(:…",
+     "start": 17,
+     "end": 34
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "«worda…\"–-U.S?.$[st.Aa$drMr中",
+   "words": [
+    {
+     "text": "«worda…\"–-U.S?.$[st.Aa$drMr中",
+     "start": 0,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "–.😀No)—Zßno)”e.g—",
+   "words": [
+    {
+     "text": "–.😀No)—",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "Zßno)”e.g—",
+     "start": 8,
+     "end": 18
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "’.:\né’”%U.S\n\n:!,I$Σ—dr% dr %$.]i.e’Word",
+   "words": [
+    {
+     "text": "é’”%U.S",
+     "start": 4,
+     "end": 11
+    },
+    {
+     "text": ":!,I$Σ—",
+     "start": 13,
+     "end": 20
+    },
+    {
+     "text": "dr%",
+     "start": 20,
+     "end": 23
+    },
+    {
+     "text": "dr",
+     "start": 24,
+     "end": 26
+    },
+    {
+     "text": "%$.]i.e’Word",
+     "start": 27,
+     "end": 39
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "  !,A»[中(AZ Wordword–)-% ",
+   "words": [
+    {
+     "text": "!,A»[中(AZ",
+     "start": 2,
+     "end": 11
+    },
+    {
+     "text": "Wordword–)-%",
+     "start": 12,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "WordaMr?.Mr»\n\n  Σ&中Word’–«no!,&—wordßA?I“word",
+   "words": [
+    {
+     "text": "WordaMr?.Mr»",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "Σ&中Word’–«no!,&—",
+     "start": 16,
+     "end": 32
+    },
+    {
+     "text": "wordßA?I“word",
+     "start": 32,
+     "end": 45
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "\n—\"\n dr\n\n\n\n3rd«i.eß:.",
+   "words": [
+    {
+     "text": "dr",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "text": "3rd«i.eß:.",
+     "start": 11,
+     "end": 21
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "中“)—No.no$’",
+   "words": [
+    {
+     "text": "中“)—",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "No.no$’",
+     "start": 4,
+     "end": 11
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "42e.g“  中  dra  &'Word\"$ :",
+   "words": [
+    {
+     "text": "42e.g“",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "中",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "text": "dra",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "text": "&'Word\"$",
+     "start": 16,
+     "end": 24
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "42 ’!'i.est“—a😀st;42’中dri.e–Aé…",
+   "words": [
+    {
+     "text": "42",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "’!'i.est“—",
+     "start": 3,
+     "end": 13
+    },
+    {
+     "text": "a😀st;42’中dri.e–Aé…",
+     "start": 13,
+     "end": 32
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": ".;  noZnoMraΣMrU.S”ép.mp.mp.m,word\"é-& .ß:;-\t",
+   "words": [
+    {
+     "text": "noZnoMraΣMrU.S”ép.mp.mp.m,word\"é-&",
+     "start": 4,
+     "end": 38
+    },
+    {
+     "text": ".ß:;-",
+     "start": 39,
+     "end": 44
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "stΣ )WorddrΣ[中 $42\n&no[A,\ni.e&’",
+   "words": [
+    {
+     "text": "stΣ",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": ")WorddrΣ[中",
+     "start": 4,
+     "end": 14
+    },
+    {
+     "text": "$42",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "text": "&no[A,",
+     "start": 19,
+     "end": 25
+    },
+    {
+     "text": "i.e&’",
+     "start": 26,
+     "end": 31
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "3rd“5[3rd",
+   "words": [
+    {
+     "text": "3rd“5[3rd",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "— ”stß",
+   "words": [
+    {
+     "text": "”stß",
+     "start": 2,
+     "end": 6
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "““中3rd.?$.—)?42–)»",
+   "words": [
+    {
+     "text": "““中3rd.?$.—",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": ")?42–)»",
+     "start": 11,
+     "end": 18
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "\ti.e:»“ é)\":\tA\"$–\n—!noAMrp.m (\"",
+   "words": [
+    {
+     "text": "i.e:»“",
+     "start": 1,
+     "end": 7
+    },
+    {
+     "text": "é)\":",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "text": "A\"$–",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "text": "!noAMrp.m",
+     "start": 19,
+     "end": 28
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "e.g“-",
+   "words": [
+    {
+     "text": "e.g“-",
+     "start": 0,
+     "end": 5
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "wordno )  no,…42—42]'“ Ie.g3rd“’»’Word&ΣΣ drp.m\"",
+   "words": [
+    {
+     "text": "wordno",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "no,…42—",
+     "start": 10,
+     "end": 17
+    },
+    {
+     "text": "42]'“",
+     "start": 17,
+     "end": 22
+    },
+    {
+     "text": "Ie.g3rd“’»’Word&ΣΣ",
+     "start": 23,
+     "end": 41
+    },
+    {
+     "text": "drp.m\"",
+     "start": 42,
+     "end": 48
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "e.gNoword",
+   "words": [
+    {
+     "text": "e.gNoword",
+     "start": 0,
+     "end": 9
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": ".",
+   "words": [],
+   "sentences": []
+  },
+  {
+   "text": ".3rd–ae.gi.e«😀'dr“$",
+   "words": [
+    {
+     "text": ".3rd–ae.gi.e«😀'dr“$",
+     "start": 0,
+     "end": 20
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "text": "—p.m!3rd\ti.e’  ,",
+   "words": [
+    {
+     "text": "p.m!3rd",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "text": "i.e’",
+     "start": 9,
+     "end": 13
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "—“sté\"i.e!»no!'i.e- \t\nMr:—e.gé—–3rd.;e.gb.",
+   "words": [
+    {
+     "text": "“sté\"i.e!»no!'i.e-",
+     "start": 1,
+     "end": 19
+    },
+    {
+     "text": "Mr:—",
+     "start": 22,
+     "end": 26
+    },
+    {
+     "text": "e.gé—",
+     "start": 26,
+     "end": 31
+    },
+    {
+     "text": "–3rd.;e.gb.",
+     "start": 31,
+     "end": 42
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "‘st  «i.e …(  \tdrß;—noi.e—]5dr\"I.",
+   "words": [
+    {
+     "text": "‘st",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "«i.e",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "text": "drß;—",
+     "start": 15,
+     "end": 20
+    },
+    {
+     "text": "noi.e—",
+     "start": 20,
+     "end": 26
+    },
+    {
+     "text": "]5dr\"I.",
+     "start": 26,
+     "end": 33
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "text": "42— 3rd%%ést(»42A ’I:)\n\n&\"  $WordßZ\n-;",
+   "words": [
+    {
+     "text": "42—",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "3rd%%ést(»42A",
+     "start": 4,
+     "end": 17
+    },
+    {
+     "text": "’I:)",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "text": "$WordßZ",
+     "start": 28,
+     "end": 35
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     4
+    ]
+   ]
+  },
+  {
+   "text": "« !b ,‘ a3rdi.e$ Σ:Z😀\n\n“",
+   "words": [
+    {
+     "text": "!b",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "text": "a3rdi.e$",
+     "start": 8,
+     "end": 16
+    },
+    {
+     "text": "Σ:Z😀",
+     "start": 17,
+     "end": 22
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "text": "‘dr(b[ 😀Z😀中:’",
+   "words": [
+    {
+     "text": "‘dr(b[",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "text": "😀Z😀中:’",
+     "start": 7,
+     "end": 15
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "text": "NoI‘42ΣNono-()%st'«:p.m,Z,",
+   "words": [
+    {
+     "text": "NoI‘42ΣNono-()%st'«:p.m,Z,",
+     "start": 0,
+     "end": 26
+    }
+   ],
+   "sentences": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

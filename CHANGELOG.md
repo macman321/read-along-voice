@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project are written here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - unreleased
+
+First version.
+
+### Added
+- Local HTTP server: `POST /speak` (text in; audio plus one start/end time per word out), `GET /voices`,
+  `GET /health`, `GET /audio/<hash>.<format>`.
+- Word timings that match the `<read-along>` component's word list one for one, for any text. The component's
+  splitting rule is ported to Python and tested against the output of the real JavaScript function.
+- Long text is cut at paragraphs and sentences, spoken in pieces and joined, with continuous timings.
+- Command line: `read-along-voice serve`, `read-along-voice speak input.txt -o out/`, `read-along-voice voices`.
+- `./run.sh`: one command that makes the environment, installs pinned packages and starts the server.
+- Disk cache of finished speech with a size cap.
+- `config.example.toml` with every setting explained.
+- Safe defaults: listens on this computer only, local web pages only, optional API token that is required
+  before the server will listen on a network address, request and text size limits.
+- Demo page at `/demo/` using the `<read-along>` component.
+- `samples/alice.m4a` and `samples/alice.json`: a ready-made speech sample with word timings.
+- 28 English voices with model word times; 13 voices in five other languages with estimated word times.

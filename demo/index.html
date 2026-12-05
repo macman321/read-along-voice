@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>read-along-voice demo: natural speech with word highlighting</title>
+  <meta name="description" content="Paste any text, pick a voice, and hear it read aloud with each word highlighted. Everything runs on your own computer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231f56c4'/%3E%3Cpath d='M5 10.5v3M9 7.5v9M13 5v14M17 8.5v7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --text: #1d1e22;
+      --muted: #5a6170;
+      --rule: #e3e1da;
+      --accent: #1f56c4;
+      --on-accent: #ffffff;
+      --accent-soft: #e6edfb;
+      --code-bg: #f0eee8;
+      --ok: #1c7a4a;
+      --warn-bg: #fdf1dc;
+      --warn-text: #6b4300;
+      --warn-rule: #e8c98a;
+      --shadow: 0 1px 2px rgba(20, 22, 30, .06), 0 8px 24px rgba(20, 22, 30, .08);
+      --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #15171b;
+      --card: #1c1f25;
+      --text: #e8e9ec;
+      --muted: #a2a9b5;
+      --rule: #2d3139;
+      --accent: #8fb4ff;
+      --on-accent: #10203f;
+      --accent-soft: #1f2a40;
+      --code-bg: #1e2127;
+      --ok: #6fd3a0;
+      --warn-bg: #33290f;
+      --warn-text: #f3d9a4;
+      --warn-rule: #5c4a1c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 var(--ui);
+    }
+    .page { max-width: 42rem; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 calc(72px + env(safe-area-inset-bottom)); }
+    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+    h1 { margin: 6px 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: var(--muted); max-width: 30rem; }
+    h2 { margin: 40px 0 6px; font-size: 1.15rem; }
+    .lead { margin: 0 0 16px; color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; flex: none;
+      min-height: 44px; padding: 0 14px;
+      background: transparent; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer;
+    }
+    .pill svg { width: 18px; height: 18px; flex: none; }
+
+    /* Server status */
+    .status { display: flex; align-items: center; gap: 10px; margin: 20px 0 0; color: var(--muted); font-size: 0.95rem; min-height: 24px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+    .status[data-state="ready"] .dot { background: var(--ok); }
+    .status[data-state="down"] .dot { background: #c98a1b; }
+    .status[data-state="checking"] .dot { animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    .notice {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;
+      margin: 16px 0 0; padding: 14px 16px;
+      background: var(--warn-bg); color: var(--warn-text);
+      border: 1px solid var(--warn-rule); border-radius: 12px;
+    }
+    .notice[hidden] { display: none; }
+    .notice svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+    .notice p { margin: 0; flex: 1 1 13rem; overflow-wrap: anywhere; }
+    .notice .pill { border-color: var(--warn-rule); margin-left: auto; }
+
+    /* The composer card */
+    .card { margin-top: 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); }
+    .field-label { display: block; padding: 16px 18px 0; font-weight: 600; font-size: 0.95rem; }
+    textarea {
+      display: block; width: 100%; min-height: 9.5rem; resize: vertical;
+      margin: 0; padding: 8px 18px 12px;
+      font: 1.05rem/1.6 var(--serif); color: var(--text);
+      background: transparent; border: 0; border-radius: 0; outline: none;
+      -webkit-appearance: none; appearance: none;
+      scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+    }
+    .card:focus-within { border-color: var(--accent); }
+    .count { padding: 0 18px 12px; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .count[data-over="true"] { color: #b3261e; font-weight: 600; }
+    :root[data-theme="dark"] .count[data-over="true"] { color: #ffb4ab; }
+    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 16px; padding: 14px 18px 18px; border-top: 1px solid var(--rule); }
+    .control { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .control > span { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+    .control[hidden] { display: none; }
+    .voice-wrap { position: relative; }
+    .select {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 50px; min-width: 13.5rem; max-width: 100%; padding: 0 12px 0 14px;
+      background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; cursor: pointer; text-align: left;
+    }
+    .select b { font-weight: 600; }
+    .select small { color: var(--muted); font-size: 0.85rem; }
+    .select svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+    .select[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .list {
+      position: absolute; z-index: 20; left: 0; top: calc(100% + 6px);
+      width: min(20rem, calc(100vw - 40px)); max-height: min(22rem, 55vh); overflow-y: auto;
+      padding: 6px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow);
+      overscroll-behavior: contain; outline: none;
+      transform-origin: top left; animation: pop .18s cubic-bezier(.2, .9, .3, 1.2);
+    }
+    .list[hidden] { display: none; }
+    @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+    .group { padding: 10px 10px 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border-radius: 9px; cursor: pointer; }
+    .option .name { font-weight: 600; }
+    .option .meta { color: var(--muted); font-size: 0.85rem; margin-left: auto; white-space: nowrap; }
+    .option .tick { width: 16px; height: 16px; flex: none; visibility: hidden; color: var(--accent); }
+    .option[aria-selected="true"] .tick { visibility: visible; }
+    .option.active { background: var(--accent-soft); }
+
+    .segments { display: inline-flex; padding: 2px; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; }
+    .segments button {
+      min-width: 52px; min-height: 44px; margin: 0; padding: 0 8px;
+      background: transparent; border: 0; border-radius: 9px; cursor: pointer; font-variant-numeric: tabular-nums;
+    }
+    .segments button[aria-checked="true"] { background: var(--card); box-shadow: 0 0 0 1px var(--rule), 0 1px 3px rgba(0, 0, 0, .12); font-weight: 600; color: var(--accent); }
+
+    .token input {
+      min-height: 44px; width: 15rem; max-width: 100%; padding: 0 12px;
+      font: inherit; color: var(--text); background: var(--bg);
+      border: 1px solid var(--rule); border-radius: 12px; -webkit-appearance: none; appearance: none;
+    }
+
+    .go {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; min-width: 9.5rem; margin-left: auto; padding: 0 22px;
+      background: var(--accent); color: var(--on-accent); font-weight: 600;
+      border: 0; border-radius: 25px; cursor: pointer;
+      transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), opacity .2s;
+    }
+    .go:active { transform: scale(.97); }
+    .go[aria-disabled="true"] { opacity: .5; cursor: default; }
+    .go svg { width: 18px; height: 18px; flex: none; }
+    .go .spin { display: none; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+    .go[data-busy="true"] .spin { display: block; }
+    .go[data-busy="true"] .icon { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* The result */
+    .result[hidden] { display: none; }
+    .stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .stats b { color: var(--text); font-weight: 600; }
+    read-along { display: block; font: 1.2rem/1.7 var(--serif); }
+    read-along p { margin: 0 0 1em; }
+    read-along p:last-child { margin-bottom: 0; }
+    .source { margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
+    pre {
+      margin: 0; padding: 16px; overflow-x: auto;
+      background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px;
+      font: 0.875rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    p code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections arrive one after another; the result is handed in the same way. */
+    .enter { animation: enter .46s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 1.35rem; }
+      .controls { gap: 12px; }
+      .control.voice, .voice-wrap, .select { width: 100%; }
+      .list { width: 100%; }
+      .go { width: 100%; margin-left: 0; }
+      .token, .token input { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .go .spin { border-style: dotted; border-right-color: currentColor; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="enter" style="--i:0">
+      <div>
+        <h1>read-along-voice</h1>
+        <p>Paste any text and hear it in a natural voice, with each word highlighted as it is spoken. The speech is made on this computer; nothing is sent anywhere else.</p>
+      </div>
+      <button class="pill" id="theme" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <span>Dark</span>
+      </button>
+    </header>
+
+    <main>
+      <p class="status enter" style="--i:1" id="status" data-state="checking" role="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Looking for the voice server…</span></p>
+
+      <div class="notice" id="notice" role="alert" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p id="notice-text"></p>
+        <button class="pill" id="notice-action" type="button" hidden>Check again</button>
+      </div>
+
+      <section class="card enter" style="--i:2" aria-label="Text to speak">
+        <label class="field-label" for="text">Your text</label>
+        <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Paste or type something to hear it read aloud."></textarea>
+        <div class="count" id="count" aria-live="polite"></div>
+
+        <div class="controls">
+          <div class="control voice">
+            <span id="voice-label">Voice</span>
+            <div class="voice-wrap">
+              <button class="select" id="voice-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="voice-label voice-value">
+                <span id="voice-value"><b>Heart</b> <small>American English</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="list" id="voice-list" role="listbox" tabindex="-1" aria-labelledby="voice-label" hidden></div>
+            </div>
+          </div>
+
+          <div class="control">
+            <span id="speed-label">Speed</span>
+            <div class="segments" id="speed" role="radiogroup" aria-labelledby="speed-label">
+              <button type="button" role="radio" aria-checked="false" data-speed="0.75" tabindex="-1">0.75×</button>
+              <button type="button" role="radio" aria-checked="true" data-speed="1" tabindex="0">1×</button>
+              <button type="button" role="radio" aria-checked="false" data-speed="1.25" tabindex="-1">1.25×</button>
+              <button type="button" role="radio" aria-checked="false" data-speed="1.5" tabindex="-1">1.5×</button>
+            </div>
+          </div>
+
+          <label class="control token" id="token-field" hidden>
+            <span>API token</span>
+            <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="From config.toml">
+          </label>
+
+          <button class="go" id="go" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.9l11-6.9a1 1 0 0 0 0-1.8l-11-6.9A1 1 0 0 0 8 5.1z"/></svg>
+            <span class="spin" aria-hidden="true"></span>
+            <span id="go-label">Speak</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="result" id="result" hidden aria-label="Read along">
+        <h2 id="result-title" tabindex="-1">Listen and follow along</h2>
+        <ul class="stats" id="stats"></ul>
+        <read-along id="player"></read-along>
+        <p class="source" id="result-note">Tap any word to jump there. The bar at the bottom has play, pause and sentence skipping.</p>
+      </section>
+
+      <section class="enter" style="--i:3">
+        <h2>Use it in your own page</h2>
+        <p class="lead">Ask this server for speech, then hand the answer to a <code>&lt;read-along&gt;</code> element.</p>
+<pre><code>&lt;script type="module" src="read-along.js"&gt;&lt;/script&gt;
+&lt;read-along id="story"&gt;&lt;p&gt;Any text you like.&lt;/p&gt;&lt;/read-along&gt;
+
+&lt;script type="module"&gt;
+  const el = document.getElementById('story');
+  const answer = await fetch('<span id="snippet-server">http://127.0.0.1:8123</span>/speak', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: el.text, voice: 'af_heart' }),
+  }).then(r =&gt; r.json());
+  el.audio = { src: answer.audio_url, words: answer.words };
+&lt;/script&gt;</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      Voice: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache-2.0), running on this computer. Highlighting: the <a href="https://github.com/macman321/read-along">read-along</a> element (MIT). Sample text from <cite>Alice&rsquo;s Adventures in Wonderland</cite> by Lewis Carroll (1865), public domain.
+    </footer>
+  </div>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+# read-along-voice settings.
+#
+# Copy this file to config.toml and change what you need:
+#     cp config.example.toml config.toml
+# config.toml is ignored by git, so your settings stay on your computer.
+# Every line below shows the default. Without a config.toml these defaults are used.
+
+# Where the server listens. 127.0.0.1 means "this computer only", which is the
+# safe choice. To let other devices on your network use it (an iPad, say), set
+# this to 0.0.0.0 AND set api_token below. The server refuses to start on a
+# non-local address without a token.
+host = "127.0.0.1"
+
+# The port number. If something else is already using it, the server stops and
+# tells you a free one. Use 0 to let the server pick any free port.
+port = 8123
+
+# Voice used when a request does not name one. See GET /voices or the README
+# for the list. Names starting with "a" are American, "b" British.
+default_voice = "af_heart"
+
+# Speaking speed when a request does not give one. 1.0 is normal; 0.5 to 2.0 allowed.
+default_speed = 1.0
+
+# Audio format when a request does not give one: "m4a" (small, plays everywhere),
+# "mp3", or "wav" (large, but needs no ffmpeg).
+default_format = "m4a"
+
+# Folder for finished audio, so the same text is not spoken twice.
+# A relative path is relative to this file. It holds the audio and the words of
+# everything the server has read, so treat it as private.
+cache_dir = "cache"
+
+# Most disk space the cache may use, in megabytes. The oldest entries are
+# deleted first. One minute of m4a speech is about 0.5 MB.
+cache_max_mb = 500
+
+# Which web pages may call this server from a browser. A page's "origin" is the
+# start of its address, like "https://example.com". Use "*" for the port to
+# allow any port. The default allows pages served from this computer only.
+# Add your own site here if its pages should use this server.
+allowed_origins = [
+  "http://localhost:*",
+  "http://127.0.0.1:*",
+  "http://[::1]:*",
+]
+
+# A password for the API. Empty means no password, which is fine while the
+# server only listens on this computer. When set, every request must carry the
+# header "Authorization: Bearer <token>". At least 16 characters. Make one with:
+#     python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+# You can also set it in the environment variable READ_ALONG_VOICE_TOKEN
+# instead of writing it here.
+api_token = ""
+
+# Longest text accepted in one request, in characters. 20000 is about 3500
+# words, or roughly 20 minutes of speech.
+max_text_chars = 20000
+
+# Largest request body accepted, in bytes. Must leave room for max_text_chars.
+max_request_bytes = 262144
+
+# How many requests may wait while another is being spoken. Further requests
+# get a "busy, try again" answer instead of piling up.
+max_waiting = 4
+
+# Where the model runs: "cpu" works everywhere. "auto" uses an NVIDIA GPU if
+# there is one. "mps" tries the Apple GPU (experimental; CPU is usually as fast).
+device = "cpu"
+
+# May the server download the model and voices from Hugging Face the first
+# time they are needed? (About 330 MB for the model, 0.5 MB per voice.) Set
+# to false to guarantee the server never goes online; it then only works with
+# files that are already on this computer.
+allow_downloads = true
+
+# Load the model when the server starts, instead of on the first request.
+# Starting takes a few seconds longer; the first request is then fast.
+preload = true
+
+# Program used to make m4a and mp3 files. A name found on your PATH, or a full path.
+ffmpeg = "ffmpeg"
+
+# Quality of m4a and mp3 files, in kbit/s. 64 sounds clean for speech (about
+# 0.5 MB per minute). 32 to 48 makes smaller files that still sound fine.
+audio_bitrate_kbps = 64
+
+# Serve the demo page at /demo/ .
+serve_demo = true
+
+# Write the text of each request to the log. Off by default: the log then
+# only says how long the text was, never what it said.
+log_text = false

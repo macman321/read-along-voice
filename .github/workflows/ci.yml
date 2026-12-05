@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      # Only the small server packages and the test tools: no PyTorch, no model.
+      # The speech model is replaced by a stand-in in these tests.
+      - run: uv sync --frozen --extra dev
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Fast tests (the slow test that loads the real model is skipped)
+        run: uv run --frozen --extra dev pytest -q
+      - name: The model is not installed and was not downloaded
+        run: |
+          uv run --frozen --extra dev python -c "import importlib.util as u, sys; sys.exit(1 if u.find_spec('torch') or u.find_spec('kokoro') else 0)"
+          test ! -d "$HOME/.cache/huggingface"
