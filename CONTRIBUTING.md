@@ -10,7 +10,7 @@ You need [uv](https://docs.astral.sh/uv/) and, for M4A/MP3 output, ffmpeg.
 git clone https://github.com/macman321/read-along-voice
 cd read-along-voice
 uv sync --extra dev                 # the server and test tools, no speech model (fast)
-uv run --extra dev pytest           # about 1,000 tests in a couple of seconds
+uv run --extra dev pytest           # about 1,100 tests in half a minute
 ```
 
 To work with real speech, add the model (about 1 GB of packages, plus a 330 MB model download on first use):
@@ -54,6 +54,8 @@ Add new tricky strings to the `cases` list in `scripts/make_fixtures.mjs`, not t
 | `demo/` | The demo page (plain HTML and JavaScript, no build step) |
 | `scripts/measure.py` | Measures speed and timing accuracy; the README numbers come from it |
 | `scripts/check_demo.mjs` | Drives the demo in a headless browser and retakes the screenshots in `docs/` |
+| `openclaw-skill/` | The agent skill: `SKILL.md`, `scripts/read-aloud.sh` (server start/stop, playback) and `scripts/read_aloud.py` (text tidying, secrets check, the page). Edit these, then run `python scripts/sync_skill.py` to refresh the copies at the repository root; a test fails if they differ |
+| `scripts/check_read_aloud_page.mjs` | Opens a page written by the skill in a headless browser and checks playback and highlighting |
 
 ## Before you open a pull request
 
