@@ -98,6 +98,35 @@ el.audio = { src: 'audio/' + data.src, words: data.words };
 Options: `--voice bm_george`, `--speed 1.1`, `--format mp3`, `--bitrate 40`. `-o out/` writes into a folder;
 `-o out` writes `out.m4a` and `out.json`.
 
+## Use it from your agent (OpenClaw)
+
+This repository is also an agent skill, so an [OpenClaw](https://openclaw.ai) agent (or any agent that reads
+`SKILL.md` files, such as Claude Code) can read things to you with this server.
+
+```sh
+openclaw skills install @macman321/read-aloud            # from ClawHub
+openclaw skills install git:macman321/read-along-voice   # or straight from this repository
+```
+
+Then ask, for example:
+
+> Read notes/chapter1.md to me, and make the page that highlights the words.
+
+The agent starts the server on `127.0.0.1` (on the first free port from 8123), tidies the text for listening
+(headings become sentences, links keep their words, code blocks become a spoken "Code example omitted.", tables
+"Table omitted."), and writes `chapter1.m4a`, `chapter1.json` (the word timings) and, if you asked, a
+`chapter1.html` that plays the audio with word highlighting, into `~/Downloads/read-aloud/` or a folder you
+name. On a Mac it can play the result straight away. The page is one file with `<read-along>` and the timings
+inside it; it works opened from disk and makes no network requests.
+
+The skill keeps everything on your machine: it never sends text to an online service, and it stops and asks
+when a text looks like it contains passwords or keys. Its needs are the same as the server's: `uv`, `ffmpeg`,
+about 1.5 GB of memory, and one download of the model.
+
+The skill is [`openclaw-skill/`](openclaw-skill): `SKILL.md`, a shell helper and a small Python file with no
+dependencies. The `SKILL.md`, `scripts/read-aloud.sh` and `scripts/read_aloud.py` at the top of the repository
+are copies, kept in step by `python scripts/sync_skill.py`.
+
 ## API
 
 Everything is JSON. Errors always look like `{ "error": "short_code", "message": "What to do about it." }`.
@@ -344,7 +373,7 @@ Intel, Linux or NVIDIA GPUs; expect smaller machines to be slower.
 
 ## What was tested
 
-Automated, run with `uv run --extra dev pytest` (about 1,070 tests, 2 seconds, no model needed):
+Automated, run with `uv run --extra dev pytest` (about 1,130 tests, half a minute, no model needed):
 
 - the word and sentence splitter against the component's real output for 453 strings;
 - the alignment: every one of those strings through nine kinds of unhelpful model output (punctuation split off,
@@ -354,6 +383,10 @@ Automated, run with `uv run --extra dev pytest` (about 1,070 tests, 2 seconds, n
 - the API with a stand-in model: limits, token, allowed and refused origins, host names, bad input, the cache
   and its size cap, audio links that try to reach other files.
 
+- the agent skill: its header, the copies at the repository root, the text tidying on awkward Markdown, the
+  secrets check, the page it writes, and its helper script (start, status, stop, a taken port, a slow or failed
+  start, audio in parts) against a stand-in server.
+
 With the real model (`pytest -m slow`): a text with money, dates, quotes and dashes is spoken and checked for
 count, order, and sound where the words are and silence in the paragraph pause; plus a round trip through the
 server.
@@ -362,6 +395,12 @@ In a browser (`scripts/check_demo.mjs`, headless Chromium and Google Chrome on m
 the highlighted word matches the word at the audio's current time (within one word) in every sample, seeking
 works, a repeat comes from the cache, no console errors, no requests to other hosts, no browser-default
 controls, every control at least 44 px, light and dark at 1180×820 and 390×844.
+
+The agent skill, by hand on macOS: its helper downloaded the project at the pinned commit into an empty folder,
+started the real server, made audio and timings from a Markdown file (58 words, 58 timings), and stopped the
+server; `scripts/check_read_aloud_page.mjs` opened the page it wrote from disk in headless Chromium (plays, the
+highlight is the spoken word in every sample, no console errors, no requests outside its folder). Not tried:
+an agent using the skill in a real chat, Linux, and a first start that downloads the model.
 
 **Not tested:** real Safari, iOS, iPadOS, Firefox or Android; Windows and Linux; Intel Macs; NVIDIA GPUs; a
 first run that downloads the model from scratch; the non-English voices beyond one Spanish sentence; 38 of

@@ -23,3 +23,5 @@ First version.
 - Demo page at `/demo/` using the `<read-along>` component.
 - `samples/alice.m4a` and `samples/alice.json`: a ready-made speech sample with word timings.
 - 28 English voices with model word times; 13 voices in five other languages with estimated word times.
+- An agent skill (`openclaw-skill/`, copied to `SKILL.md` at the root) so an OpenClaw or Claude Code agent can
+  read a text or Markdown file aloud on request: M4A, word timings and a self-contained page.
