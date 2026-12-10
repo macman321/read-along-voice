@@ -1,7 +1,7 @@
 ---
 name: read-aloud
 description: "Read text or an article aloud in a natural voice made on this computer: an M4A file, word timings, and a page that highlights each word."
-version: 0.1.3
+version: 0.1.4
 homepage: https://github.com/macman321/read-along-voice
 metadata: {"openclaw": {"emoji": "🔊", "homepage": "https://github.com/macman321/read-along-voice", "os": ["darwin", "linux"], "requires": {"bins": ["uv", "ffmpeg", "curl"]}}}
 permissions: ["shell: runs only {baseDir}/scripts/read-aloud.sh, which calls the local uv, ffmpeg, curl and python3 (and afplay on macOS for --play)", "network: only http://127.0.0.1 or ::1 (the voice server on this computer); no redirects, no proxy. The first start alone downloads the packages, the voice model and, when not installed from the repository, the project at one fixed commit", "files: reads the text file it is given; writes only new files in the chosen output folder (default ~/Downloads/read-aloud), never overwriting or following a symlink (the output folder and the folders above it must be real folders, not symlinks); writes no other file; keeps its state in ~/.cache/read-aloud", "processes: starts one local voice server in the background on 127.0.0.1 and stops it with read-aloud.sh stop; no service, cron or login item", "environment: reads READ_ALONG_VOICE_TOKEN (sent only to the local server), READ_ALOUD_HOME, READ_ALOUD_WAIT, READ_ALOUD_VOLUME"]

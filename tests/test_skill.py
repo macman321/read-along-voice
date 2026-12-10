@@ -4,6 +4,7 @@ cleaning, the secrets check, the page, and the helper script against a stand-in 
 from __future__ import annotations
 
 import importlib.util
+import argparse
 import json
 import os
 import re
@@ -55,7 +56,7 @@ def test_skill_header():
     parsed = yaml.safe_load(header.group(1))
     assert parsed["name"] == "read-aloud"
     assert 20 < len(parsed["description"]) < 160
-    assert parsed["version"] == "0.1.3"
+    assert parsed["version"] == "0.1.4"
     assert parsed["homepage"] == "https://github.com/macman321/read-along-voice"
     openclaw = json.loads(fields["metadata"])["openclaw"]
     assert parsed["metadata"]["openclaw"] == openclaw, "the metadata line is the same as YAML and as JSON"
@@ -393,6 +394,18 @@ def test_there_is_no_option_to_write_outside_the_output_folder(capsys):
     with pytest.raises(SystemExit):
         ra.main(["say", "-", "--server", "http://127.0.0.1:9", "--list-audio", "/tmp/x"])
     assert "--list-audio" not in (ROOT / "openclaw-skill" / "scripts" / "read-aloud.sh").read_text()
+
+
+def test_page_never_follows_a_symlink(tmp_path):
+    real = tmp_path / "real"
+    real.mkdir()
+    (real / "a.json").write_text("{}")
+    (tmp_path / "link").symlink_to(real, target_is_directory=True)
+    (tmp_path / "file-link.json").symlink_to(real / "a.json")
+    for target in (tmp_path / "link" / "a.json", tmp_path / "file-link.json"):
+        with pytest.raises(ra.Problem, match="symlink"):
+            ra.cmd_page(argparse.Namespace(json=str(target), component=str(tmp_path / "c.js"), title=None))
+    assert sorted(p.name for p in real.iterdir()) == ["a.json"]
 
 
 def test_output_folder_through_a_symlink_is_refused(tmp_path):

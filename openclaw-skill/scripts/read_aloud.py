@@ -435,7 +435,7 @@ def write_new(path: Path, data: bytes) -> None:
         handle.write(data)
 
 
-def output_folder(value: str) -> Path:
+def output_folder(value: str, create: bool = True) -> Path:
     """The output folder, made if needed. Symlinks are never followed: the folder and every folder above it
     must be real folders, so generated files cannot be redirected somewhere else. The path is not resolved."""
     folder = Path(value).expanduser().absolute()
@@ -445,11 +445,12 @@ def output_folder(value: str) -> Path:
                 raise Problem(f"{part} is a symlink. The output folder and the folders above it must be real folders; "
                               f"use the real path instead (for example {Path(os.path.realpath(folder))}). Nothing was written.")
     check()
-    try:
-        folder.mkdir(parents=True, exist_ok=True)
-    except OSError as error:
-        raise Problem(f"Could not make the output folder {folder} ({error.strerror}). Nothing was written.") from None
-    check()
+    if create:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            raise Problem(f"Could not make the output folder {folder} ({error.strerror}). Nothing was written.") from None
+        check()
     if not folder.is_dir():
         raise Problem(f"{folder} is not a folder. Nothing was written.")
     return folder
@@ -662,7 +663,11 @@ def cmd_say(args) -> int:
 
 
 def cmd_page(args) -> int:
-    print(write_page(Path(args.json).expanduser().resolve(), Path(args.component), args.title))
+    json_file = Path(args.json).expanduser().absolute()
+    if json_file.is_symlink():
+        raise Problem(f"{json_file} is a symlink. Give the real timings file; the page is written next to it. Nothing was written.")
+    folder = output_folder(str(json_file.parent), create=False)
+    print(write_page(folder / json_file.name, Path(args.component), args.title))
     return 0
 
 

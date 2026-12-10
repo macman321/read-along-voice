@@ -4,6 +4,12 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Skill 0.1.4] - 2026-12-09
+
+### Fixed (agent skill `read-aloud`, fourth ClawHub security scan)
+- The `page` command no longer resolves the timings file through symlinks: a symlinked file, or a file in a
+  folder reached through a symlink, is refused, so the page is only ever written next to the real file.
+
 ## [Skill 0.1.3] - 2026-12-09
 
 ### Fixed (agent skill `read-aloud`, third ClawHub security scan)
