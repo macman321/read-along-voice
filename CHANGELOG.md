@@ -4,6 +4,14 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Skill 0.1.3] - 2026-12-09
+
+### Fixed (agent skill `read-aloud`, third ClawHub security scan)
+- The hidden `--list-audio` option is removed: the helper writes no file outside the chosen output folder.
+  `say` now prints one `AUDIO: <path>` line per audio file and the shell wrapper reads those for `--play`.
+- The output folder is no longer resolved through symlinks: if the folder or any folder above it is a symlink,
+  the helper refuses and names the real path to use instead.
+
 ## [Skill 0.1.2] - 2026-12-09
 
 ### Fixed (agent skill `read-aloud`, second ClawHub security scan)

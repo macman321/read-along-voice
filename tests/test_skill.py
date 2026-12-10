@@ -55,7 +55,7 @@ def test_skill_header():
     parsed = yaml.safe_load(header.group(1))
     assert parsed["name"] == "read-aloud"
     assert 20 < len(parsed["description"]) < 160
-    assert parsed["version"] == "0.1.2"
+    assert parsed["version"] == "0.1.3"
     assert parsed["homepage"] == "https://github.com/macman321/read-along-voice"
     openclaw = json.loads(fields["metadata"])["openclaw"]
     assert parsed["metadata"]["openclaw"] == openclaw, "the metadata line is the same as YAML and as JSON"
@@ -109,7 +109,7 @@ def test_helper_is_careful_shell():
     text = HELPER.read_text(encoding="utf-8")
     assert re.search(r"^set -euo pipefail$", text, re.M)
     assert re.search(r"^set -o noclobber$", text, re.M), "> must never replace an existing file"
-    assert "last-audio" not in text and 'mktemp -d "$RUN/' in text
+    assert "last-audio" not in text and "--list-audio" not in text and "^AUDIO: " in text
     assert re.search(r'^COMMIT="[0-9a-f]{40}"$', text, re.M)
     assert not re.search(r"\beval\b|\bpkill\b|\bkillall\b|0\.0\.0\.0", text)
     assert "--host 127.0.0.1" in text
@@ -388,19 +388,23 @@ def test_files_are_created_exclusively(tmp_path):
     assert victim.read_text() == "keep me"
 
 
-def test_the_audio_list_never_truncates_or_follows_a_link(tmp_path, capsys):
-    # The list is checked before anything else happens (the server address here answers nothing).
-    existing = tmp_path / "existing.txt"
-    existing.write_text("precious\n")
-    victim = tmp_path / "victim.txt"
-    victim.write_text("keep me\n")
-    (tmp_path / "link.txt").symlink_to(victim)
-    (tmp_path / "dangling.txt").symlink_to(tmp_path / "nowhere.txt")
-    for target in ("existing.txt", "link.txt", "dangling.txt"):
-        code = ra.main(["say", "-", "--server", "http://127.0.0.1:9", "--list-audio", str(tmp_path / target)])
-        assert code == 1 and "not overwritten" in capsys.readouterr().err
-    assert existing.read_text() == "precious\n" and victim.read_text() == "keep me\n"
-    assert not (tmp_path / "nowhere.txt").exists()
+def test_there_is_no_option_to_write_outside_the_output_folder(capsys):
+    # The old hidden --list-audio option is gone; say prints AUDIO: lines instead of writing a list file.
+    with pytest.raises(SystemExit):
+        ra.main(["say", "-", "--server", "http://127.0.0.1:9", "--list-audio", "/tmp/x"])
+    assert "--list-audio" not in (ROOT / "openclaw-skill" / "scripts" / "read-aloud.sh").read_text()
+
+
+def test_output_folder_through_a_symlink_is_refused(tmp_path):
+    real = tmp_path / "real"
+    real.mkdir()
+    (tmp_path / "link").symlink_to(real, target_is_directory=True)
+    for value in (tmp_path / "link", tmp_path / "link" / "sub"):
+        with pytest.raises(ra.Problem, match="is a symlink"):
+            ra.output_folder(str(value))
+    assert list(real.iterdir()) == []
+    made = ra.output_folder(str(tmp_path / "plain" / "sub"))
+    assert made.is_dir() and not made.is_symlink()
 
 
 def test_page_is_self_contained_and_escapes_text():

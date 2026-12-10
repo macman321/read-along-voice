@@ -435,6 +435,26 @@ def write_new(path: Path, data: bytes) -> None:
         handle.write(data)
 
 
+def output_folder(value: str) -> Path:
+    """The output folder, made if needed. Symlinks are never followed: the folder and every folder above it
+    must be real folders, so generated files cannot be redirected somewhere else. The path is not resolved."""
+    folder = Path(value).expanduser().absolute()
+    def check() -> None:
+        for part in [folder, *folder.parents]:
+            if part.is_symlink():
+                raise Problem(f"{part} is a symlink. The output folder and the folders above it must be real folders; "
+                              f"use the real path instead (for example {Path(os.path.realpath(folder))}). Nothing was written.")
+    check()
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+    except OSError as error:
+        raise Problem(f"Could not make the output folder {folder} ({error.strerror}). Nothing was written.") from None
+    check()
+    if not folder.is_dir():
+        raise Problem(f"{folder} is not a folder. Nothing was written.")
+    return folder
+
+
 def refuse_existing(path: Path) -> None:
     """Fail early, before any work, if path (or a symlink at path) is already there."""
     if path.exists() or path.is_symlink():
@@ -568,9 +588,6 @@ def cmd_clean(args) -> int:
 
 def cmd_say(args) -> int:
     server = local_server(args.server)
-    list_audio = Path(args.list_audio) if args.list_audio else None
-    if list_audio:  # internal (the shell wrapper's private temporary folder); still never overwrites
-        refuse_existing(list_audio)
     source, kind, name = read_input(args.input, args.kind)
     secrets = find_secrets(source)
     if secrets and not args.read_secrets:
@@ -588,8 +605,7 @@ def cmd_say(args) -> int:
     limit = int(health.get("max_text_chars") or 20000)
     parts = split_text(text, limit)
 
-    folder = Path(args.out or DEFAULT_OUT).expanduser().resolve()
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = output_folder(args.out or DEFAULT_OUT)
     base = free_base(folder, safe_name(args.name or name), len(parts))
     title = args.title or (first_heading(source) if kind == "markdown" else None) or (args.name or name)
 
@@ -640,8 +656,8 @@ def cmd_say(args) -> int:
         print(f"Changed for listening: {describe(notes)}.")
     if estimated:
         print(f"Note: {estimated}")
-    if list_audio:
-        write_new(list_audio, "".join(f"{path}\n" for path in audio_files).encode("utf-8"))
+    for path in audio_files:  # one machine-readable line per audio file, read by the shell wrapper for --play
+        print(f"AUDIO: {path}")
     return 0
 
 
@@ -684,7 +700,6 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--page", action="store_true", help="also write <name>.html")
     s.add_argument("--component", help="path to read-along.js (needed with --page)")
     s.add_argument("--read-secrets", action="store_true", help="read the text even though it looks like it contains secrets")
-    s.add_argument("--list-audio", help=argparse.SUPPRESS)
     kinds(s)
     s.set_defaults(run=cmd_say)
 

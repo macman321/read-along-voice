@@ -251,7 +251,7 @@ say_command() {
   for arg in "$@"; do
     case "$arg" in
       --play) want_play=1 ;;
-      --server | --server=* | --component | --component=* | --list-audio | --list-audio=*) fail "$arg is set by the helper and cannot be given." ;;
+      --server | --server=* | --component | --component=*) fail "$arg is set by the helper and cannot be given." ;;
       *) args+=("$arg") ;;
     esac
   done
@@ -262,15 +262,15 @@ say_command() {
   ensure_running
   py="$(python_bin "$app")"
   private_run
-  # The list of audio files made goes into a new private temporary folder (mktemp -d, mode 700); the Python
-  # helper creates it exclusively and the folder is removed when this command ends.
-  SAY_TMP="$(mktemp -d "$RUN/say.XXXXXX")" || fail "Could not make a temporary folder in $RUN."
-  trap 'rm -rf "$SAY_TMP"' EXIT
-  local list="$SAY_TMP/audio-list.txt"
-  "$py" "$HERE/read_aloud.py" say "${args[@]}" --server "http://127.0.0.1:$(port)" --component "$app/demo/read-along.js" --list-audio "$list"
-  if [ "$want_play" = 1 ] && [ -s "$list" ]; then
-    play "$(head -n 1 "$list")"
-    [ "$(wc -l <"$list" | tr -d ' ')" -le 1 ] || say "Only the first part is playing. Play the next ones with: $ME play <file>"
+  # The Python helper prints one "AUDIO: <path>" line per audio file it made; the first one is played with --play.
+  local out first count
+  out="$("$py" "$HERE/read_aloud.py" say "${args[@]}" --server "http://127.0.0.1:$(port)" --component "$app/demo/read-along.js")" || { rc=$?; printf '%s\n' "$out"; exit "$rc"; }
+  printf '%s\n' "$out" | grep -v '^AUDIO: ' || true
+  first="$(printf '%s\n' "$out" | sed -n 's/^AUDIO: //p' | head -n 1)"
+  count="$(printf '%s\n' "$out" | grep -c '^AUDIO: ' || true)"
+  if [ "$want_play" = 1 ] && [ -n "$first" ]; then
+    play "$first"
+    [ "$count" -le 1 ] || say "Only the first part is playing. Play the next ones with: $ME play <file>"
   fi
 }
 
