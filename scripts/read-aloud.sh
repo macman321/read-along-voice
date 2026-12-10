@@ -12,6 +12,8 @@
 #   read-aloud.sh play <audio file>         play it now (macOS)
 #   read-aloud.sh quiet                     stop what "play" started
 set -euo pipefail
+# ">" never replaces a file that is already there (each write below removes its own state file first).
+set -o noclobber
 
 # The commit of read-along-voice this skill uses. The project has no release tags yet:
 # bump this to the release commit (or switch to a tag) on every release.
@@ -29,6 +31,14 @@ ME="read-aloud.sh"
 
 say() { printf '%s\n' "$*"; }
 fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+# The helper's own state folder: a real folder owned by this user, private (700), never a symlink.
+private_run() {
+  [ ! -L "$RUN" ] || fail "$RUN is a symlink. Remove it and try again."
+  mkdir -p "$RUN"
+  [ -d "$RUN" ] && [ ! -L "$RUN" ] && [ -O "$RUN" ] || fail "$RUN is not a folder owned by you. Remove it and try again."
+  chmod 700 "$RUN"
+}
 
 # Where read-along-voice is (or will be). Prints a path; downloads nothing.
 app_dir() {
@@ -155,9 +165,8 @@ start() {
     local app p=""
     app="$(app_dir)"
     download "$app"
-    mkdir -p "$RUN"
-    chmod 700 "$RUN"
-    rm -f "$PIDFILE" "$PORTFILE"
+    private_run
+    rm -f "$PIDFILE" "$PORTFILE" "$LOG"
     # First free port from 8123 up: 8123 is often taken by another copy of the server.
     local candidate
     for candidate in 8123 8124 8125 8126 8127 8128 8129 8130 8131 8132 8133 8134 8135 8136 8137 8138 8139 8140 8141 8142 8143; do
@@ -224,7 +233,7 @@ play() {
   local file="$1"
   [ -f "$file" ] || fail "File not found: $file"
   command -v afplay >/dev/null 2>&1 || fail "Playing from this helper needs macOS (afplay). The audio is at $file: open it with any player."
-  mkdir -p "$RUN"
+  private_run
   quiet >/dev/null
   # READ_ALOUD_VOLUME: 0 (silent) to 1 (normal). Unset means normal.
   local volume="${READ_ALOUD_VOLUME:-1}"
@@ -252,15 +261,17 @@ say_command() {
   app="$(app_dir)"
   ensure_running
   py="$(python_bin "$app")"
-  mkdir -p "$RUN"
-  local list="$RUN/last-audio.txt"
-  rm -f "$list"
+  private_run
+  # The list of audio files made goes into a new private temporary folder (mktemp -d, mode 700); the Python
+  # helper creates it exclusively and the folder is removed when this command ends.
+  SAY_TMP="$(mktemp -d "$RUN/say.XXXXXX")" || fail "Could not make a temporary folder in $RUN."
+  trap 'rm -rf "$SAY_TMP"' EXIT
+  local list="$SAY_TMP/audio-list.txt"
   "$py" "$HERE/read_aloud.py" say "${args[@]}" --server "http://127.0.0.1:$(port)" --component "$app/demo/read-along.js" --list-audio "$list"
   if [ "$want_play" = 1 ] && [ -s "$list" ]; then
     play "$(head -n 1 "$list")"
     [ "$(wc -l <"$list" | tr -d ' ')" -le 1 ] || say "Only the first part is playing. Play the next ones with: $ME play <file>"
   fi
-  rm -f "$list"
 }
 
 case "${1:-}" in

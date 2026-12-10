@@ -416,13 +416,29 @@ def free_base(folder: Path, name: str, parts: int = 1) -> Path:
             raise Problem(f"Could not find a free file name for {name} in {folder}.")
 
 
+_NEW_FILE = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0)
+
+
 def write_new(path: Path, data: bytes) -> None:
-    """Create path and write data; never replaces a file that is already there (exclusive create)."""
+    """Create path and write data. Every file this helper writes goes through here.
+
+    O_CREAT|O_EXCL|O_NOFOLLOW: the call fails if anything (a file, or a symlink even to nowhere) is already at
+    path, so an existing file is never truncated and a symlink is never followed.
+    """
     try:
-        with open(path, "xb") as handle:
-            handle.write(data)
+        fd = os.open(path, _NEW_FILE, 0o644)
     except FileExistsError:
         raise Problem(f"{path} already exists and was not overwritten. Nothing else was written for it; try again.") from None
+    except OSError as error:
+        raise Problem(f"Could not create {path} ({error.strerror}). Nothing was overwritten.") from None
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(data)
+
+
+def refuse_existing(path: Path) -> None:
+    """Fail early, before any work, if path (or a symlink at path) is already there."""
+    if path.exists() or path.is_symlink():
+        raise Problem(f"{path} already exists and was not overwritten. Nothing was written.")
 
 
 def minutes(seconds: float) -> str:
@@ -510,7 +526,7 @@ def write_page(json_file: Path, component_file: Path, title: str | None = None) 
         raise Problem(f"Could not read the <read-along> component at {component_file}.") from None
     page = json_file.with_suffix(".html")
     if page.exists() or page.is_symlink():
-        raise Problem(f"{page} already exists and was not overwritten. Move or delete it first if a new page is wanted.")
+        raise Problem(f"{page} already exists and was not overwritten. Move or delete it first if a new page is wanted.")  # write_new refuses it too
     write_new(page, build_page(data, component, title or data.get("title") or json_file.stem).encode("utf-8"))
     return page
 
@@ -552,6 +568,9 @@ def cmd_clean(args) -> int:
 
 def cmd_say(args) -> int:
     server = local_server(args.server)
+    list_audio = Path(args.list_audio) if args.list_audio else None
+    if list_audio:  # internal (the shell wrapper's private temporary folder); still never overwrites
+        refuse_existing(list_audio)
     source, kind, name = read_input(args.input, args.kind)
     secrets = find_secrets(source)
     if secrets and not args.read_secrets:
@@ -621,8 +640,8 @@ def cmd_say(args) -> int:
         print(f"Changed for listening: {describe(notes)}.")
     if estimated:
         print(f"Note: {estimated}")
-    if args.list_audio:
-        Path(args.list_audio).write_text("".join(f"{path}\n" for path in audio_files), encoding="utf-8")
+    if list_audio:
+        write_new(list_audio, "".join(f"{path}\n" for path in audio_files).encode("utf-8"))
     return 0
 
 

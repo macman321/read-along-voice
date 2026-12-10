@@ -48,20 +48,25 @@ def test_skill_header():
         key, _, value = line.partition(":")
         assert value and not line[0].isspace(), f'every header line is "key: value" on one line: {line}'
         fields[key] = value.strip()
-    assert list(fields) == ["name", "description", "version", "homepage", "metadata"]
+    assert list(fields) == ["name", "description", "version", "homepage", "metadata", "permissions"]
     # The whole header must be valid YAML (ClawHub and OpenClaw parse it as YAML first): a plain scalar
     # with ": " inside it is not, so the description is quoted.
     yaml = pytest.importorskip("yaml")
     parsed = yaml.safe_load(header.group(1))
     assert parsed["name"] == "read-aloud"
     assert 20 < len(parsed["description"]) < 160
-    assert parsed["version"] == "0.1.1"
+    assert parsed["version"] == "0.1.2"
     assert parsed["homepage"] == "https://github.com/macman321/read-along-voice"
     openclaw = json.loads(fields["metadata"])["openclaw"]
     assert parsed["metadata"]["openclaw"] == openclaw, "the metadata line is the same as YAML and as JSON"
     assert openclaw["emoji"]
     assert openclaw["requires"]["bins"] == ["uv", "ffmpeg", "curl"]
     assert openclaw["os"] == ["darwin", "linux"]
+    # The declared tool scope: what it runs, where it talks, what it writes, what it leaves running.
+    scope = parsed["permissions"]
+    assert [entry.split(":")[0] for entry in scope] == ["shell", "network", "files", "processes", "environment"]
+    assert all(tool in scope[0] for tool in ("uv", "ffmpeg", "curl"))
+    assert "127.0.0.1" in scope[1] and "only new files" in scope[2] and "read-aloud.sh stop" in scope[3]
 
 
 def test_every_local_path_in_the_skill_is_bundled_or_a_placeholder():
@@ -103,6 +108,8 @@ def test_helper_is_careful_shell():
     subprocess.run(["bash", "-n", str(HELPER)], check=True)
     text = HELPER.read_text(encoding="utf-8")
     assert re.search(r"^set -euo pipefail$", text, re.M)
+    assert re.search(r"^set -o noclobber$", text, re.M), "> must never replace an existing file"
+    assert "last-audio" not in text and 'mktemp -d "$RUN/' in text
     assert re.search(r'^COMMIT="[0-9a-f]{40}"$', text, re.M)
     assert not re.search(r"\beval\b|\bpkill\b|\bkillall\b|0\.0\.0\.0", text)
     assert "--host 127.0.0.1" in text
@@ -372,6 +379,28 @@ def test_files_are_created_exclusively(tmp_path):
     with pytest.raises(ra.Problem):
         ra.write_new(link, b"{}")
     assert not (tmp_path / "elsewhere.json").exists()
+    # A symlink to a real file: the file it points to is left exactly as it was.
+    victim = tmp_path / "victim.txt"
+    victim.write_text("keep me")
+    (tmp_path / "to-victim.m4a").symlink_to(victim)
+    with pytest.raises(ra.Problem, match="not overwritten"):
+        ra.write_new(tmp_path / "to-victim.m4a", b"audio")
+    assert victim.read_text() == "keep me"
+
+
+def test_the_audio_list_never_truncates_or_follows_a_link(tmp_path, capsys):
+    # The list is checked before anything else happens (the server address here answers nothing).
+    existing = tmp_path / "existing.txt"
+    existing.write_text("precious\n")
+    victim = tmp_path / "victim.txt"
+    victim.write_text("keep me\n")
+    (tmp_path / "link.txt").symlink_to(victim)
+    (tmp_path / "dangling.txt").symlink_to(tmp_path / "nowhere.txt")
+    for target in ("existing.txt", "link.txt", "dangling.txt"):
+        code = ra.main(["say", "-", "--server", "http://127.0.0.1:9", "--list-audio", str(tmp_path / target)])
+        assert code == 1 and "not overwritten" in capsys.readouterr().err
+    assert existing.read_text() == "precious\n" and victim.read_text() == "keep me\n"
+    assert not (tmp_path / "nowhere.txt").exists()
 
 
 def test_page_is_self_contained_and_escapes_text():
@@ -534,6 +563,30 @@ def test_start_takes_the_next_port_when_one_is_taken(box):
         assert _listening(first), "stopping one helper's server leaves the other alone"
     finally:
         other.run("stop")
+
+
+@needs_bash
+def test_state_files_never_follow_a_symlink(box):
+    run = box.cache / "run"
+    run.mkdir(parents=True)
+    victim = box.tmp / "victim.txt"
+    victim.write_text("keep me")
+    for name in ("server.log", "server.pid", "port", "play.pid"):
+        (run / name).symlink_to(victim)
+    assert box.run("start").returncode == 0
+    assert box.run("say", "-", "--out", "o", "--name", "s", "--play", stdin="Hello.").returncode == 0
+    box.run("stop")
+    assert victim.read_text() == "keep me"
+    assert not any(p.name.startswith("say.") for p in run.iterdir()), "the private temporary folder is removed"
+
+    # A state folder that is itself a symlink is refused.
+    shutil.rmtree(run)
+    elsewhere = box.tmp / "elsewhere"
+    elsewhere.mkdir()
+    run.symlink_to(elsewhere)
+    refused = box.run("start")
+    assert refused.returncode == 1 and "is a symlink" in refused.stderr
+    assert list(elsewhere.iterdir()) == []
 
 
 @needs_bash

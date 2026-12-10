@@ -4,6 +4,23 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Skill 0.1.2] - 2026-12-09
+
+### Fixed (agent skill `read-aloud`, second ClawHub security scan)
+- Every file the Python helper writes (audio, timings, page, and the internal audio list) is created with
+  `O_CREAT|O_EXCL|O_NOFOLLOW`: an existing file is never truncated and a symlink is never followed. The
+  internal `--list-audio` destination is refused before any work if anything is already there.
+- The shell helper runs with `set -o noclobber`, removes its own state file before each write, refuses a state
+  folder that is a symlink or not owned by the user (and keeps it at mode 700), and passes the audio list
+  through a new private `mktemp -d` folder that is removed when the command ends (no fixed `last-audio.txt`).
+
+### Added
+- `SKILL.md` declares its tool scope (`permissions`): the local tools it runs, loopback-only network, new files
+  only in the chosen output folder, the background server it starts and stops, and the variables it reads.
+
+### Changed
+- `SKILL.md` wording about `READ_ALONG_VOICE_TOKEN` (no behaviour change).
+
 ## [Skill 0.1.1] - 2026-12-09
 
 ### Fixed (agent skill `read-aloud`, from the ClawHub security scan)

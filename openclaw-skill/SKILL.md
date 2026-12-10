@@ -1,9 +1,10 @@
 ---
 name: read-aloud
 description: "Read text or an article aloud in a natural voice made on this computer: an M4A file, word timings, and a page that highlights each word."
-version: 0.1.1
+version: 0.1.2
 homepage: https://github.com/macman321/read-along-voice
 metadata: {"openclaw": {"emoji": "🔊", "homepage": "https://github.com/macman321/read-along-voice", "os": ["darwin", "linux"], "requires": {"bins": ["uv", "ffmpeg", "curl"]}}}
+permissions: ["shell: runs only {baseDir}/scripts/read-aloud.sh, which calls the local uv, ffmpeg, curl and python3 (and afplay on macOS for --play)", "network: only http://127.0.0.1 or ::1 (the voice server on this computer); no redirects, no proxy. The first start alone downloads the packages, the voice model and, when not installed from the repository, the project at one fixed commit", "files: reads the text file it is given; writes only new files in the chosen output folder (default ~/Downloads/read-aloud), never overwriting or following a symlink; keeps its state in ~/.cache/read-aloud", "processes: starts one local voice server in the background on 127.0.0.1 and stops it with read-aloud.sh stop; no service, cron or login item", "environment: reads READ_ALONG_VOICE_TOKEN (sent only to the local server), READ_ALOUD_HOME, READ_ALOUD_WAIT, READ_ALOUD_VOLUME"]
 ---
 
 # Read text aloud, on this computer
@@ -122,8 +123,8 @@ Japanese or Chinese. Pick a voice in the language of the text.
   process id is in `~/.cache/read-aloud/run/server.pid`; `stop` ends it and everything it started.
 - `stop` only stops what this helper started. Stop the server when the user is done: it holds about 1.5 GB of
   memory while it runs.
-- If the server was set up with an access token (`READ_ALONG_VOICE_TOKEN`), the helper sends it only to the
-  loopback address it checked, and refuses redirects, so the token cannot be passed to another host.
+- If the server was set up to require `READ_ALONG_VOICE_TOKEN`, the helper sends that value only to the
+  loopback address it checked, and refuses redirects, so it cannot be passed to another host.
 
 ## Rules
 
