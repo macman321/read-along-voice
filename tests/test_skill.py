@@ -48,14 +48,34 @@ def test_skill_header():
         key, _, value = line.partition(":")
         assert value and not line[0].isspace(), f'every header line is "key: value" on one line: {line}'
         fields[key] = value.strip()
-    assert list(fields) == ["name", "description", "homepage", "metadata"]
-    assert fields["name"] == "read-aloud"
-    assert 20 < len(fields["description"]) < 160
-    assert fields["homepage"] == "https://github.com/macman321/read-along-voice"
+    assert list(fields) == ["name", "description", "version", "homepage", "metadata"]
+    # The whole header must be valid YAML (ClawHub and OpenClaw parse it as YAML first): a plain scalar
+    # with ": " inside it is not, so the description is quoted.
+    yaml = pytest.importorskip("yaml")
+    parsed = yaml.safe_load(header.group(1))
+    assert parsed["name"] == "read-aloud"
+    assert 20 < len(parsed["description"]) < 160
+    assert parsed["version"] == "0.1.1"
+    assert parsed["homepage"] == "https://github.com/macman321/read-along-voice"
     openclaw = json.loads(fields["metadata"])["openclaw"]
+    assert parsed["metadata"]["openclaw"] == openclaw, "the metadata line is the same as YAML and as JSON"
     assert openclaw["emoji"]
     assert openclaw["requires"]["bins"] == ["uv", "ffmpeg", "curl"]
     assert openclaw["os"] == ["darwin", "linux"]
+
+
+def test_every_local_path_in_the_skill_is_bundled_or_a_placeholder():
+    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    for path in set(re.findall(r"\{baseDir\}/([\w./-]+)", text)):
+        assert (SKILL / path).is_file(), f"{{baseDir}}/{path} is not in the skill folder"
+    # Any other relative path would be a file that is not bundled with the skill.
+    for path in re.findall(r"(?<![\w{}~/:.<-])([A-Za-z_][\w-]*/[\w./-]+\.\w+)", text):
+        assert path.startswith("scripts/") and (SKILL / path).is_file(), f"{path} is not in the skill folder"
+
+
+def test_no_sudo_in_the_skill():
+    for path in [SKILL / "SKILL.md", *sorted((SKILL / "scripts").iterdir())]:
+        assert not re.search(r"\bsudo\b", path.read_text(encoding="utf-8")), path
 
 
 def test_root_copies_match_the_skill_folder():
@@ -258,9 +278,65 @@ def test_long_text_is_cut_at_paragraphs_then_sentences():
 
 def test_only_this_computer_is_accepted_as_the_server():
     assert ra.local_server("http://127.0.0.1:8123/") == "http://127.0.0.1:8123"
-    for address in ("http://example.com:8123", "https://127.0.0.1:8123", "http://127.0.0.1.example.com", "http://192.168.1.20:8123", "http://127.0.0.1:8123/x"):
+    assert ra.local_server("http://[::1]:8123") == "http://[::1]:8123"
+    assert ra.local_server("http://localhost:8123") == "http://localhost:8123"
+    for address in (
+        "http://example.com:8123", "https://127.0.0.1:8123", "http://127.0.0.1.example.com", "http://192.168.1.20:8123",
+        "http://127.0.0.1:8123/x", "http://user:pw@127.0.0.1:8123", "http://127.0.0.1:8123?x=1", "http://127.0.0.1:99999",
+        "http://0.0.0.0:8123", "ftp://127.0.0.1:8123",
+    ):
         with pytest.raises(ra.Problem):
             ra.local_server(address)
+
+
+def test_redirects_are_refused_and_the_token_never_leaves(monkeypatch):
+    """A local server that answers with a redirect to another host: the helper must not follow it, so the
+    Authorization header is never sent anywhere else."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    import threading
+
+    seen: list[tuple[str, str | None]] = []
+
+    class Target(BaseHTTPRequestHandler):  # stands in for "another computer"
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            seen.append((self.path, self.headers.get("Authorization")))
+            self.send_response(200); self.send_header("Content-Length", "2"); self.end_headers(); self.wfile.write(b"{}")
+
+    target = ThreadingHTTPServer(("127.0.0.1", 0), Target)
+    # "localhost" is allowed for the server, so redirect to a name that is not: the target's address in
+    # another spelling would be followed by plain urllib.
+    elsewhere = f"http://127.0.0.2:{target.server_address[1]}/stolen"
+
+    class Redirector(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            seen.append(("redirector" + self.path, self.headers.get("Authorization")))
+            self.send_response(302); self.send_header("Location", elsewhere); self.send_header("Content-Length", "0"); self.end_headers()
+
+        do_POST = do_GET
+
+    redirector = ThreadingHTTPServer(("127.0.0.1", 0), Redirector)
+    for server in (target, redirector):
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        monkeypatch.setenv("READ_ALONG_VOICE_TOKEN", "local-only-token")
+        local = f"http://127.0.0.1:{redirector.server_address[1]}"
+        for call in (lambda: ra._call(local, "/health"), lambda: ra._call(local, "/speak", {"text": "hi"})):
+            with pytest.raises(ra.Problem, match="redirect"):
+                call()
+        assert seen == [("redirector/health", "Bearer local-only-token"), ("redirector/speak", "Bearer local-only-token")]
+        # Never sent to another host, even when asked directly.
+        with pytest.raises(ra.Problem):
+            ra._call("http://example.com", "/health")
+        with pytest.raises(ra.Problem):
+            ra._call(local, "@example.com/health")
+    finally:
+        target.shutdown(); redirector.shutdown()
 
 
 def test_names_are_safe_and_nothing_is_overwritten(tmp_path):
@@ -270,6 +346,32 @@ def test_names_are_safe_and_nothing_is_overwritten(tmp_path):
     (tmp_path / "a.m4a").write_bytes(b"x")
     (tmp_path / "a-2.json").write_text("{}")
     assert ra.free_base(tmp_path, "a") == tmp_path / "a-3"
+
+
+def test_multipart_names_check_every_part(tmp_path):
+    # Only a later part's file, or the first part's .json / .html, is there: the name is still taken.
+    for taken in ("b-3.m4a", "b-1.json", "b-4.html", "b-4.json", "b.json"):
+        folder = tmp_path / taken
+        folder.mkdir()
+        (folder / taken).write_text("keep me")
+        assert ra.free_base(folder, "b", parts=4) == folder / "b-2", taken
+        assert (folder / taken).read_text() == "keep me"
+    # A file from a later part beyond this run's count does not matter.
+    (tmp_path / "c-9.m4a").write_text("x")
+    assert ra.free_base(tmp_path, "c", parts=2) == tmp_path / "c"
+
+
+def test_files_are_created_exclusively(tmp_path):
+    target = tmp_path / "x.m4a"
+    ra.write_new(target, b"one")
+    with pytest.raises(ra.Problem, match="not overwritten"):
+        ra.write_new(target, b"two")
+    assert target.read_bytes() == b"one"
+    link = tmp_path / "link.json"
+    link.symlink_to(tmp_path / "elsewhere.json")  # a dangling link is not followed either
+    with pytest.raises(ra.Problem):
+        ra.write_new(link, b"{}")
+    assert not (tmp_path / "elsewhere.json").exists()
 
 
 def test_page_is_self_contained_and_escapes_text():
@@ -507,6 +609,21 @@ def test_say_cuts_a_long_text_into_parts(box):
 
 
 @needs_bash
+def test_say_never_overwrites_a_later_part(box):
+    (box.tmp / "long.md").write_text("\n\n".join(f"Paragraph number {n} has a few words in it." for n in range(1, 9)), encoding="utf-8")
+    (box.tmp / "o").mkdir()
+    keep = {"long-3.m4a": b"OLD AUDIO", "long-1.json": b"OLD JSON", "long-4.html": b"OLD PAGE"}
+    for name, data in keep.items():
+        (box.tmp / "o" / name).write_bytes(data)
+    result = box.run("say", "long.md", "--out", "o", "--page", FAKE_MAX="120")
+    assert result.returncode == 0, result.stderr
+    for name, data in keep.items():
+        assert (box.tmp / "o" / name).read_bytes() == data, f"{name} was overwritten"
+    assert (box.tmp / "o" / "long-2-1.m4a").read_bytes() == b"FAKE-M4A", "the run moved to the next free name"
+    assert not (box.tmp / "o" / "long-2.m4a").exists()
+
+
+@needs_bash
 def test_say_refuses_secrets_until_told(box):
     (box.tmp / "env.md").write_text("Notes\n\napi_key = abc123def456ghi789\n", encoding="utf-8")
     refused = box.run("say", "env.md", "--out", "o")
@@ -548,6 +665,9 @@ def test_clean_voices_and_page_commands(box):
     assert box.run("say", "-", "--out", "o", "--name", "later", stdin="Hello again.").returncode == 0
     page = box.run("page", "o/later.json", "--title", "Later")
     assert page.returncode == 0 and page.stdout.strip() == str((box.tmp / "o" / "later.html").resolve())
+    assert "<h1>Later</h1>" in (box.tmp / "o" / "later.html").read_text(encoding="utf-8")
+    again = box.run("page", "o/later.json", "--title", "Other")
+    assert again.returncode == 1 and "not overwritten" in again.stderr
     assert "<h1>Later</h1>" in (box.tmp / "o" / "later.html").read_text(encoding="utf-8")
 
 

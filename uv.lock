@@ -1326,6 +1326,7 @@ dependencies = [
 dev = [
     { name = "httpx" },
     { name = "pytest" },
+    { name = "pyyaml" },
 ]
 kokoro = [
     { name = "en-core-web-sm" },
@@ -1342,6 +1343,7 @@ requires-dist = [
     { name = "misaki", extras = ["en"], marker = "extra == 'kokoro'", specifier = "==0.9.4" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
+    { name = "pyyaml", marker = "extra == 'dev'", specifier = ">=6" },
     { name = "uvicorn", specifier = "==0.55.0" },
 ]
 provides-extras = ["kokoro", "dev"]

@@ -1,6 +1,7 @@
 ---
 name: read-aloud
-description: Read text or an article aloud in a natural voice made on this computer: an M4A file, word timings, and a page that highlights each word.
+description: "Read text or an article aloud in a natural voice made on this computer: an M4A file, word timings, and a page that highlights each word."
+version: 0.1.1
 homepage: https://github.com/macman321/read-along-voice
 metadata: {"openclaw": {"emoji": "🔊", "homepage": "https://github.com/macman321/read-along-voice", "os": ["darwin", "linux"], "requires": {"bins": ["uv", "ffmpeg", "curl"]}}}
 ---
@@ -11,12 +12,14 @@ Use this when the user says "read this to me", "read this aloud", "turn this art
 audio version of this file", or asks for a page that highlights the words as they are spoken.
 
 It uses [read-along-voice](https://github.com/macman321/read-along-voice): a small server on this computer
-(`127.0.0.1` only) that speaks with the open Kokoro voice model and reports the start and end time of every
+(`127.0.0.1` only; the helper refuses any other address and never follows a redirect) that speaks with the open Kokoro voice model and reports the start and end time of every
 word. The text never leaves the machine.
 
 ## What it needs (tell the user before the first run)
 
-- `uv` (macOS: `brew install uv`), `ffmpeg` (macOS: `brew install ffmpeg`) and `curl`.
+- `uv` (macOS: `brew install uv`), `ffmpeg` (macOS: `brew install ffmpeg`; Linux: the `ffmpeg` package from the
+  system package manager) and `curl`. If one is missing, tell the user the install command and let them run it;
+  do not install system packages yourself or ask for administrator rights.
 - About 1.5 GB of free memory while the server runs.
 - The first start installs the packages (about 1 GB, into the project's own `.venv` folder) and, if it is not on
   the computer yet, downloads the voice model (about 330 MB) from Hugging Face. That takes a few minutes and
@@ -37,7 +40,7 @@ line. The server is started first if it is not running.
 | Option | Meaning |
 | --- | --- |
 | `--out DIR` | Folder to write into. Default `~/Downloads/read-aloud/`. Use the folder the user names. |
-| `--name NAME` | File name without extension. Default: the input file's name. Nothing is overwritten: a taken name gets `-2`, `-3`. |
+| `--name NAME` | File name without extension. Default: the input file's name. Nothing is overwritten: if any file the run would write (every part's `.m4a`, `.json`, `.html`) exists, the name gets `-2`, `-3`, and each file is created only if it does not exist yet. |
 | `--voice ID` | A voice from the list below. Default `af_heart`. |
 | `--speed N` | 0.5 to 2.0. Default 1. |
 | `--page` | Also write `<name>.html`: one page that plays the audio and highlights each word. |
@@ -49,9 +52,9 @@ It prints what it made:
 
 ```
 58 words, 26 s of audio, voice af_heart, speed 1.0
-  /Users/you/Downloads/read-aloud/note.m4a  (177 KB)
-  /Users/you/Downloads/read-aloud/note.json  (4 KB)
-  /Users/you/Downloads/read-aloud/note.html  (64 KB)
+  ~/Downloads/read-aloud/note.m4a  (177 KB)
+  ~/Downloads/read-aloud/note.json  (4 KB)
+  ~/Downloads/read-aloud/note.html  (64 KB)
 Changed for listening: 1 code example left out, 1 table left out, 1 web address shortened to the site name.
 ```
 
@@ -62,7 +65,7 @@ Mac; a text over 20,000 characters is written as several parts (`<name>-1`, `<na
 ### What is done to the text first
 
 Markdown is turned into something worth listening to: headings become sentences, links keep their words and
-lose the address, a bare web address shrinks to the site name, bold/italic marks and HTML tags are dropped,
+lose the address, a bare web address shrinks to the site name, bold and italic marks and HTML tags are dropped,
 list items end with a full stop, each code block is replaced by the spoken words "Code example omitted.", and
 each table by "Table omitted." Plain text is only tidied (wrapped lines joined, web addresses shortened).
 
@@ -95,10 +98,11 @@ Japanese or Chinese. Pick a voice in the language of the text.
   `afplay`, in the background. `{baseDir}/scripts/read-aloud.sh quiet` stops it. Use it when the user asked to
   hear it now and you are running on the computer they are sitting at; otherwise give them the file.
 - `--page` writes `<name>.html` next to the audio. The page carries the `<read-along>` component and the word
-  timings inside it, and plays the `.m4a` beside it: tap a word to start there, and it has play/pause, sentence
+  timings inside it, and plays the `.m4a` beside it: tap a word to start there, and it has play, pause, sentence
   skip and speed. Keep the `.html` and `.m4a` together. It makes no network requests. Open it for the user only
   when they ask (`open <name>.html` on macOS, `xdg-open <name>.html` on Linux); otherwise give the path.
-- A page for audio made earlier: `{baseDir}/scripts/read-aloud.sh page <name>.json`.
+- A page for audio made earlier: `{baseDir}/scripts/read-aloud.sh page <name>.json`. It refuses if `<name>.html`
+  already exists.
 
 ## The server
 
@@ -113,8 +117,13 @@ Japanese or Chinese. Pick a voice in the language of the text.
 - On a first run `start` may say "still starting" after two minutes and exit with code 75 while packages and
   the model download. Run `status` every minute or so until it says running; tell the user it is downloading.
 - If it says the server did not start, it shows the end of the log, which names the fix.
+- `start` runs the server in the background (`nohup`) so the command can return. It is not a service: nothing
+  restarts it, it does not survive a reboot, and nothing is added to cron, launchd, systemd or login items. Its
+  process id is in `~/.cache/read-aloud/run/server.pid`; `stop` ends it and everything it started.
 - `stop` only stops what this helper started. Stop the server when the user is done: it holds about 1.5 GB of
   memory while it runs.
+- If the server was set up with an access token (`READ_ALONG_VOICE_TOKEN`), the helper sends it only to the
+  loopback address it checked, and refuses redirects, so the token cannot be passed to another host.
 
 ## Rules
 
@@ -133,10 +142,11 @@ Japanese or Chinese. Pick a voice in the language of the text.
 
 ## Example
 
-The user says: "Read notes/tea.md to me and make the page too."
+The user says: "Read my tea notes to me and make the page too." and names the Markdown file. Put that path in
+place of `<file>`:
 
 ```bash
-{baseDir}/scripts/read-aloud.sh say notes/tea.md --page --play
+{baseDir}/scripts/read-aloud.sh say <file> --page --play
 ```
 
 Then tell them: it is playing now (and `quiet` stops it), where the `.m4a`, `.json` and `.html` are, how long it

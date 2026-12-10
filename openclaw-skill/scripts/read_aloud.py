@@ -6,7 +6,8 @@
   read_aloud.py page <name.json> --component read-along.js
   read_aloud.py voices --server URL
 
-It talks only to the voice server on this computer (the address must be 127.0.0.1 or localhost).
+It talks only to the voice server on this computer (the address must be 127.0.0.1, ::1 or localhost), never
+follows a redirect, and never overwrites a file that is already there.
 """
 
 from __future__ import annotations
@@ -283,19 +284,48 @@ class Problem(Exception):
     """Something to tell the user, already worded as what to do."""
 
 
+_LOOPBACK = ("127.0.0.1", "::1", "localhost")
+
+
 def local_server(address: str) -> str:
+    """The voice server's address, if it is on this computer (http, loopback host, no path). Otherwise Problem."""
     address = address.rstrip("/")
-    parts = urlsplit(address)
-    if parts.scheme != "http" or parts.hostname not in ("127.0.0.1", "localhost") or parts.path:
+    try:
+        parts = urlsplit(address)
+        parts.port  # a bad port raises ValueError
+    except ValueError:
+        parts = None
+    if (
+        parts is None
+        or parts.scheme != "http"
+        or parts.hostname not in _LOOPBACK
+        or parts.path
+        or parts.query
+        or parts.fragment
+        or parts.username is not None
+        or parts.password is not None
+    ):
         raise Problem(f"The voice server must be on this computer (http://127.0.0.1:PORT), not {address}.")
     return address
 
 
-# Never through a proxy: the text must not leave this computer.
-_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: the local server has no reason to send one, and following it could take the
+    request (and the Authorization header) to another computer."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401 - urllib hook
+        raise Problem(f"The voice server answered with a redirect ({code}) to {newurl}. Redirects are refused: nothing was sent there.")
+
+
+# Never through a proxy and never following a redirect: the text and the token must not leave this computer.
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
 
 def _call(server: str, path: str, body: dict | None = None, timeout: float = 30):
+    server = local_server(server)  # checked again here, right before anything (the token included) is sent
+    url = server + path
+    if urlsplit(url).hostname not in _LOOPBACK or not path.startswith("/"):
+        raise Problem(f"Refusing to send a request to {url}: only the voice server on this computer is allowed.")
     headers = {}
     token = os.environ.get("READ_ALONG_VOICE_TOKEN")
     if token:
@@ -304,11 +334,15 @@ def _call(server: str, path: str, body: dict | None = None, timeout: float = 30)
     if body is not None:
         data = json.dumps(body).encode("utf-8")
         headers["Content-Type"] = "application/json"
-    request = urllib.request.Request(server + path, data=data, headers=headers)
+    request = urllib.request.Request(url, data=data, headers=headers)
     try:
         with _OPENER.open(request, timeout=timeout) as response:
+            if response.geturl() != url:  # belt and braces: the answer must come from the address asked
+                raise Problem(f"The voice server answer came from {response.geturl()}, not {url}. Nothing was saved.")
             return response.read()
     except urllib.error.HTTPError as error:
+        if 300 <= error.code < 400:
+            raise Problem(f"The voice server answered with a redirect ({error.code}). Redirects are refused.") from None
         try:
             message = json.loads(error.read().decode("utf-8"))["message"]
         except Exception:
@@ -358,14 +392,37 @@ def safe_name(name: str) -> str:
     return name[:80] or "speech"
 
 
-def free_base(folder: Path, name: str) -> Path:
-    """<folder>/<name>, or <name>-2, <name>-3 ... so that nothing already there is overwritten."""
+def planned_files(base: Path, parts: int, page: bool) -> list[Path]:
+    """Every file a run with this base name will write."""
+    pieces = [base] if parts == 1 else [base.with_name(f"{base.name}-{n}") for n in range(1, parts + 1)]
+    suffixes = (".m4a", ".json", ".html") if page else (".m4a", ".json")
+    return [piece.with_name(piece.name + suffix) for piece in pieces for suffix in suffixes]
+
+
+def free_base(folder: Path, name: str, parts: int = 1) -> Path:
+    """<folder>/<name>, or <name>-2, <name>-3 ... such that none of the files the run will write exists yet.
+
+    The .html of every part is always checked (even without --page), and so are the unnumbered names, so a
+    later `page` command or a single-part run never lands on a file from another run either.
+    """
     n = 1
     while True:
         base = folder / (name if n == 1 else f"{name}-{n}")
-        if not any(base.with_name(base.name + suffix).exists() for suffix in (".m4a", ".json", ".html", "-1.m4a")):
+        planned = planned_files(base, parts, True) + planned_files(base, 1, True)
+        if not any(path.exists() or path.is_symlink() for path in planned):
             return base
         n += 1
+        if n > 10000:
+            raise Problem(f"Could not find a free file name for {name} in {folder}.")
+
+
+def write_new(path: Path, data: bytes) -> None:
+    """Create path and write data; never replaces a file that is already there (exclusive create)."""
+    try:
+        with open(path, "xb") as handle:
+            handle.write(data)
+    except FileExistsError:
+        raise Problem(f"{path} already exists and was not overwritten. Nothing else was written for it; try again.") from None
 
 
 def minutes(seconds: float) -> str:
@@ -452,7 +509,9 @@ def write_page(json_file: Path, component_file: Path, title: str | None = None) 
     except OSError:
         raise Problem(f"Could not read the <read-along> component at {component_file}.") from None
     page = json_file.with_suffix(".html")
-    page.write_text(build_page(data, component, title or data.get("title") or json_file.stem), encoding="utf-8")
+    if page.exists() or page.is_symlink():
+        raise Problem(f"{page} already exists and was not overwritten. Move or delete it first if a new page is wanted.")
+    write_new(page, build_page(data, component, title or data.get("title") or json_file.stem).encode("utf-8"))
     return page
 
 
@@ -512,7 +571,7 @@ def cmd_say(args) -> int:
 
     folder = Path(args.out or DEFAULT_OUT).expanduser().resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    base = free_base(folder, safe_name(args.name or name))
+    base = free_base(folder, safe_name(args.name or name), len(parts))
     title = args.title or (first_heading(source) if kind == "markdown" else None) or (args.name or name)
 
     body = {"format": "m4a"}
@@ -529,7 +588,7 @@ def cmd_say(args) -> int:
         audio_file = piece.with_name(piece.name + ".m4a")
         if not re.fullmatch(r"/audio/[A-Za-z0-9]+\.m4a", answer["audio_path"]):
             raise Problem("The voice server returned an audio link this helper does not recognise. Nothing was saved.")
-        audio_file.write_bytes(_call(server, answer["audio_path"], timeout=120))
+        write_new(audio_file, _call(server, answer["audio_path"], timeout=120))
         json_file = piece.with_name(piece.name + ".json")
         part_title = title if len(parts) == 1 else f"{title} (part {number} of {len(parts)})"
         data = {
@@ -544,7 +603,7 @@ def cmd_say(args) -> int:
             "timings": answer["timings"],
             "words": answer["words"],
         }
-        json_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        write_new(json_file, (json.dumps(data, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
         written += [audio_file, json_file]
         audio_files.append(audio_file)
         if args.page:

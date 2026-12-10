@@ -63,7 +63,7 @@ healthy() {
   local p answer
   p="$(port)"
   [ -n "$p" ] || return 1
-  answer="$(curl --silent --fail --max-time 3 --noproxy '*' "http://127.0.0.1:$p/health" 2>/dev/null)" || return 1
+  answer="$(curl --silent --fail --max-time 3 --noproxy '*' --max-redirs 0 --proto '=http' "http://127.0.0.1:$p/health" 2>/dev/null)" || return 1
   [[ "$answer" == *'"status"'* ]]
 }
 
@@ -123,7 +123,7 @@ status() {
 
 need_tools() {
   command -v uv >/dev/null 2>&1 || fail "'uv' is needed (it fetches Python and the packages). Install it: brew install uv (macOS) or see https://docs.astral.sh/uv/ , then try again."
-  command -v ffmpeg >/dev/null 2>&1 || fail "ffmpeg is needed to make M4A files. Install it: brew install ffmpeg (macOS) or sudo apt-get install -y ffmpeg (Debian/Ubuntu), then try again."
+  command -v ffmpeg >/dev/null 2>&1 || fail "ffmpeg is needed to make M4A files. Install it: brew install ffmpeg (macOS) or your system's package manager (Debian/Ubuntu: the ffmpeg package; the user installs it), then try again."
   command -v curl >/dev/null 2>&1 || fail "curl is needed. Install curl and try again."
 }
 
@@ -171,6 +171,8 @@ start() {
       say "First run: installing the packages (about 1 GB, into $app/.venv) and, if it is not on this"
       say "computer yet, downloading the Kokoro voice model (about 330 MB) from Hugging Face. This takes a few minutes."
     fi
+    # In the background so this command can return; it is not a service: nothing restarts it, it does not
+    # survive a reboot, and "$ME stop" ends it (the PID is in $PIDFILE). It listens on 127.0.0.1 only.
     (
       cd "$app"
       nohup ./run.sh --host 127.0.0.1 --port "$p" >"$LOG" 2>&1 &
@@ -227,6 +229,7 @@ play() {
   # READ_ALOUD_VOLUME: 0 (silent) to 1 (normal). Unset means normal.
   local volume="${READ_ALOUD_VOLUME:-1}"
   printf '%s' "$volume" | grep -Eq '^(0(\.[0-9]+)?|1(\.0+)?)$' || fail "READ_ALOUD_VOLUME must be a number from 0 to 1."
+  # In the background so the agent is not blocked while it plays; "$ME quiet" or "$ME stop" ends it.
   nohup afplay -v "$volume" "$file" >/dev/null 2>&1 &
   echo $! >"$PLAYPID"
   say "Playing $file    Stop it with: $ME quiet"

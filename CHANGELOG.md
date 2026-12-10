@@ -4,6 +4,16 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Skill 0.1.1] - 2026-12-09
+
+### Fixed (agent skill `read-aloud`, from the ClawHub security scan)
+- The helper never follows an HTTP redirect from the voice server (urllib and curl), only talks to a loopback
+  address (`127.0.0.1`, `::1`, `localhost`), and sends `READ_ALONG_VOICE_TOKEN` only there.
+- No overwrite for multipart output: every planned `.m4a`, `.json` and `.html` of every part is checked before a
+  name is chosen, and each file is created exclusively; `page` refuses to replace an existing `.html`.
+- `SKILL.md` header is valid YAML (the description is quoted) and carries `version: 0.1.1`; no `sudo` in the
+  install hints; the example uses a `<file>` placeholder; how the background server is stopped is documented.
+
 ## [0.1.0] - unreleased
 
 First version.
