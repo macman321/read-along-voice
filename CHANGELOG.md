@@ -4,6 +4,12 @@ All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Skill 0.1.5] - 2026-12-28
+
+### Security
+- Fixes from the skills.sh Snyk audit: the helper script no longer runs `rm -rf` on a bare variable. The cleanup of a
+  half-downloaded app folder now refuses an empty path, a path with `..`, or anything outside the cache folder.
+
 ## [Skill 0.1.4] - 2026-12-09
 
 ### Fixed (agent skill `read-aloud`, fourth ClawHub security scan)

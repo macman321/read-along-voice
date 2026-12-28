@@ -56,7 +56,7 @@ def test_skill_header():
     parsed = yaml.safe_load(header.group(1))
     assert parsed["name"] == "read-aloud"
     assert 20 < len(parsed["description"]) < 160
-    assert parsed["version"] == "0.1.4"
+    assert parsed["version"] == "0.1.5"
     assert parsed["homepage"] == "https://github.com/macman321/read-along-voice"
     openclaw = json.loads(fields["metadata"])["openclaw"]
     assert parsed["metadata"]["openclaw"] == openclaw, "the metadata line is the same as YAML and as JSON"
